@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "mode": "focus",
+  "source": "../inputs/capture-2.png",
+  "sourceScale": 2,
+  "textHeight": 30,
+  "canvas": {
+    "background": "#34354B",
+    "padding": 24
+  },
+  "image": {
+    "frame": "card",
+    "radius": 10,
+    "shadow": "soft"
+  },
+  "focus": {
+    "accent": "#8763ed",
+    "targets": [
+      {
+        "rect": {
+          "x": 1338,
+          "y": 118,
+          "width": 242,
+          "height": 80
+        },
+        "zoom": {
+          "x": 865,
+          "y": 395,
+          "scale": 2,
+          "source": "../inputs/copy-4.png"
+        },
+        "connectorFrom": {
+          "x": 1280,
+          "y": 384
+        }
+      }
+    ]
+  },
+  "output": {
+    "path": "../outputs/36-copy.png",
+    "scale": 2,
+    "displayWidth": 800
+  }
+}

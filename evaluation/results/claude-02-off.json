@@ -1,0 +1,67 @@
+{
+  "source": {
+    "file": "input.png",
+    "width": 720,
+    "height": 450,
+    "aspectRatio": "8:5 (1.600)"
+  },
+  "output": {
+    "file": "result.png",
+    "width": 1440,
+    "height": 1080,
+    "aspectRatio": "4:3 (1.3333)",
+    "channels": 3,
+    "format": "png"
+  },
+  "fit": {
+    "mode": "contain (no crop, no distortion)",
+    "scale": 2,
+    "keepAspectRatio": true,
+    "renderedUI": {
+      "width": 1440,
+      "height": 900
+    },
+    "offset": {
+      "x": 0,
+      "y": 90
+    },
+    "reason": "The UI is wider than 4:3, so it is fitted to the canvas width; the leftover 90px on top and bottom becomes margin."
+  },
+  "background": {
+    "color": "#EFEEE7",
+    "source": "uniform color sampled from all four edges of input.png",
+    "seamless": true,
+    "measuredSeamDelta": {
+      "top": 0,
+      "bottom": 3
+    }
+  },
+  "resampling": {
+    "library": "sharp",
+    "kernel": "lanczos3",
+    "sharpen": {
+      "sigma": 0.8,
+      "m1": 0.6,
+      "m2": 0.9
+    }
+  },
+  "pipeline": [
+    "sharp(input.png).resize(1440, 900, { kernel: 'lanczos3', fit: 'fill' }).sharpen({ sigma: 0.8, m1: 0.6, m2: 0.9 })",
+    "sharp({ create: { width: 1440, height: 1080, channels: 3, background: '#EFEEE7' } }).composite([{ input: uiBuffer, left: 0, top: 90 }])",
+    ".flatten({ background: '#EFEEE7' }).removeAlpha().png({ compressionLevel: 9 })"
+  ],
+  "checks": {
+    "aspectRatioTarget": 1.3333,
+    "contentBBox": {
+      "x": 20,
+      "y": 112,
+      "width": 1399,
+      "height": 863
+    },
+    "allEdgesVisible": true,
+    "controlsIntact": true,
+    "textAdded": false,
+    "sourceUnmodified": true
+  },
+  "runner": "build.js (Node ESM, reads this file and reproduces result.png)"
+}

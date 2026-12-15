@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "mode": "tutorial",
+  "source": "../inputs/mobile-plan.jpg",
+  "focus": {
+    "crop": {
+      "x": 0,
+      "y": 150,
+      "width": 370,
+      "height": 309
+    },
+    "targets": [
+      {
+        "rect": {
+          "x": 35,
+          "y": 313,
+          "width": 300,
+          "height": 51
+        },
+        "number": {
+          "x": 320,
+          "y": 281,
+          "value": 1
+        }
+      },
+      {
+        "rect": {
+          "x": 29,
+          "y": 395,
+          "width": 87,
+          "height": 45
+        }
+      },
+      {
+        "rect": {
+          "x": 292,
+          "y": 392,
+          "width": 50,
+          "height": 50
+        },
+        "number": {
+          "x": 267,
+          "y": 385,
+          "value": 3
+        }
+      }
+    ]
+  },
+  "tutorial": {
+    "layout": "sidebar",
+    "steps": [
+      {
+        "title": "Continue the story",
+        "text": "Write what happens next."
+      },
+      {
+        "title": "Choose a panel count",
+        "text": "Select the number beside Panels."
+      },
+      {
+        "title": "Send",
+        "text": "Tap the paper plane."
+      }
+    ]
+  },
+  "canvas": {
+    "padding": 18,
+    "background": "sage"
+  },
+  "image": {
+    "frame": "none",
+    "radius": 0,
+    "shadow": "none"
+  },
+  "output": {
+    "path": "../outputs/34-guide.png",
+    "scale": 2
+  }
+}

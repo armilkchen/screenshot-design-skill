@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>JSON formatter · capture fixture</title>
+<style>
+  body{margin:48px auto;max-width:720px;background:#11131a;color:#f0f3ff;font:16px system-ui}
+  header,footer{display:flex;align-items:center;justify-content:space-between}
+  h1{font-size:24px;letter-spacing:-.7px}
+  textarea{width:100%;box-sizing:border-box;display:block;resize:none;background:#1b1e29;border:1px solid #363c51;
+    border-radius:10px;padding:24px;color:#b8d2ff;font:17px/1.55 Consolas,monospace;margin:10px 0 18px}
+  button{border:none;font:600 15px system-ui;padding:10px 18px;background:#b9a8ff;color:#20143e;border-radius:8px}
+  output{color:#9ad9c5}
+</style>
+<header><h1>JSON formatter</h1><button id="copy">Copy JSON</button></header>
+<textarea aria-label="Input JSON" rows="8" spellcheck="false">{
+  "canvas": {
+    "ratio": "4:3",
+    "background": "sage"
+  },
+  "image": { "radius": 12 }
+}</textarea>
+<footer><output>Valid JSON</output><button id="format">Format</button></footer>
+<script>
+  const editor = document.querySelector('textarea')
+  const statusLine = document.querySelector('output')
+  document.querySelector('#format').onclick = () => {
+    try {
+      editor.value = JSON.stringify(JSON.parse(editor.value), null, 2)
+      statusLine.textContent = 'Formatted'
+    } catch { statusLine.textContent = 'Invalid JSON' }
+  }
+  document.querySelector('#copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(editor.value)
+      statusLine.textContent = 'Copied'
+    } catch { statusLine.textContent = 'Clipboard unavailable' }
+  }
+  editor.oninput = () => { statusLine.textContent = 'Edited' }
+</script>
+</html>

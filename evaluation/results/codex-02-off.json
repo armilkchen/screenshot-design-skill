@@ -1,0 +1,11 @@
+{
+  "input": "input.png",
+  "output": "result.png",
+  "extension": {
+    "top": 45,
+    "bottom": 45,
+    "left": 0,
+    "right": 0,
+    "background": "#efeee7"
+  }
+}

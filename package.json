@@ -1,6 +1,6 @@
 {
   "name": "screenshot-design",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn raw screenshots into publication-ready visuals with your AI agent.",
   "license": "MIT",
   "type": "module",
@@ -18,6 +18,9 @@
   "files": [
     "SKILL.md",
     "README.md",
+    "README.zh-CN.md",
+    "marketing/launch/01-before-after.png",
+    "evaluation",
     "LICENSE",
     "package.json",
     "npm-shrinkwrap.json",
@@ -38,6 +41,7 @@
   ],
   "scripts": {
     "test": "node --test",
+    "test:install": "node --test tests/install.test.mjs",
     "review": "node scripts/review.mjs",
     "render": "node scripts/render.mjs",
     "install-skill": "node scripts/install.mjs"

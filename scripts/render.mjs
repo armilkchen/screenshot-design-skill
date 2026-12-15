@@ -60,11 +60,25 @@ async function render(file) {
   const { output, canvas:c={}, image:i={}, tutorial,exportOptions } = config
   const {scale:d=1,displayWidth, optimize} = exportOptions
   const dest = await stat(output).catch(err => { if (err.code!=='ENOENT') throw err })
-  if (dest) for (const item of tutorial?.layout==='steps' ? tutorial.steps : [config]) {
+  if (dest) {
+    const json = await stat(file)
+    if (dest.dev===json.dev && dest.ino===json.ino) throw Error('Output would overwrite configuration')
+  }
+  const views = tutorial?.layout==='steps' ? tutorial.steps : [config]
+  if (dest) for (const item of views) {
     const extras = (item.focus?.targets??[]).map(t=>t.zoom?.source).filter(Boolean)
     for (const path of [item.source,...extras]) {
       const src = await stat(path)
       if (src.dev===dest.dev && src.ino===dest.ino) throw Error('Output would overwrite source')
+    }
+  }
+  // A later step can reuse the same file under a different path or crop.
+  if (views.length>1 && views.some(v=>v.redactions)) {
+    const files = await Promise.all(views.map(v=>stat(v.source)))
+    const masks = views.map(v=>v.redactions?.filter(r=>r.style!=='mosaic')??[])
+    for (const [i,view] of views.entries()) {
+      const shared = masks.flatMap((rs,j)=>i!==j && files[i].dev===files[j].dev && files[i].ino===files[j].ino ? rs : [])
+      if (shared.length) view.redactions = [...(view.redactions??[]),...shared]
     }
   }
   const shots = []

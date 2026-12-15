@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "mode": "tutorial",
+  "source": "../../examples/inputs/mobile-plan.jpg",
+  "focus": {
+    "accent": "#A13525",
+    "targets": [
+      {
+        "rect": {
+          "x": 27,
+          "y": 305,
+          "width": 321,
+          "height": 86
+        },
+        "number": {
+          "x": 330,
+          "y": 285,
+          "value": 1
+        }
+      },
+      {
+        "rect": {
+          "x": 77,
+          "y": 396,
+          "width": 34,
+          "height": 42
+        },
+        "number": {
+          "x": 131,
+          "y": 417,
+          "value": 2
+        }
+      },
+      {
+        "rect": {
+          "x": 296,
+          "y": 396,
+          "width": 42,
+          "height": 42
+        },
+        "number": {
+          "x": 327,
+          "y": 457,
+          "value": 3
+        }
+      }
+    ]
+  },
+  "tutorial": {
+    "layout": "markers"
+  },
+  "canvas": {
+    "padding": 0
+  },
+  "image": {
+    "frame": "none",
+    "radius": 0,
+    "shadow": "none"
+  },
+  "output": {
+    "path": "codex-04-on.png"
+  }
+}

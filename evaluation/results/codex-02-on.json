@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "mode": "beautify",
+  "source": "../../examples/inputs/layout.png",
+  "canvas": {
+    "ratio": "4:3",
+    "background": "#efeee7",
+    "padding": 0
+  },
+  "image": {
+    "frame": "none",
+    "radius": 0,
+    "shadow": "none"
+  },
+  "output": {
+    "path": "codex-02-on.png"
+  }
+}

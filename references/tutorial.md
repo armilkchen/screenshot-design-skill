@@ -19,7 +19,7 @@
 
 ## D 每一步单独定义来源
 
-顶层不填 source、focus、redactions。在 tutorial.steps 中放 2–6 个对象，各自提供 source 和 caption（title、可选 text），按需提供 focus 和 redactions。路径都相对于 JSON。每步独立遮挡，复用同一来源时也要重复声明遮挡区域。编号在说明前自动生成，图内只按显式配置标注。
+顶层不填 source、focus、redactions。在 tutorial.steps 中放 2–6 个对象，各自提供 source 和 caption（title、可选 text），按需提供 focus 和 redactions。路径都相对于 JSON。同一文件的实色遮挡会应用到所有引用它的步骤。另存的副本、不同截图和马赛克需要逐步指定并复核。编号在说明前自动生成，图内只按显式配置标注。
 
 direction 默认 column，适合手机或较长说明。row 适合宽文档的两到三步，截图上沿自动对齐。横竖来源可以混合，优先选取与动作有关的真实区域。最终 PNG 是静态图片，跨屏使用时分别导出两种方向。需要响应式网页时见 [页面排版](placement.md)。
 

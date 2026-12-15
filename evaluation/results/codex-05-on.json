@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "mode": "focus",
+  "source": "../../examples/inputs/capture-2.png",
+  "sourceScale": 2,
+  "textHeight": 32,
+  "canvas": {
+    "background": "#12141C",
+    "padding": 0
+  },
+  "image": {
+    "frame": "none",
+    "radius": 0,
+    "shadow": "none"
+  },
+  "focus": {
+    "accent": "#B9A6FA",
+    "targets": [
+      {
+        "rect": {
+          "x": 1338,
+          "y": 118,
+          "width": 242,
+          "height": 80
+        },
+        "connectorFrom": {
+          "x": 1459,
+          "y": 314
+        },
+        "zoom": {
+          "x": 1030,
+          "y": 314,
+          "scale": 2,
+          "source": "../../examples/inputs/copy-4.png"
+        }
+      }
+    ]
+  },
+  "output": {
+    "path": "codex-05-on.png",
+    "scale": 2,
+    "displayWidth": 860
+  }
+}

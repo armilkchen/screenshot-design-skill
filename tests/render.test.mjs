@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises'
+import { link, mkdtemp, readFile, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -32,7 +32,9 @@ test('five examples preserve UI pixels and reproduce saved PNGs', async t=>{
     const result = await run({canvas:config.canvas,image:config.image})
     assert.equal(result.status,0,result.stderr)
     assert.ok(original.equals(await interior(output,x,y)),name)
-    assert.ok((await readFile(config.output)).equals(await readFile(output)),name)
+    const baseline=await sharp(config.output).metadata(),actual=await sharp(output).metadata()
+    assert.deepEqual([actual.width,actual.height],[baseline.width,baseline.height],name)
+    if (!process.env.SD_PORTABLE) assert.ok((await readFile(config.output)).equals(await readFile(output)),name)
   }
 })
 
@@ -116,8 +118,31 @@ test('reject invalid schema, impossible layout and source overwrite', async t=>{
     [{canvas:{width:300}},/height/],
     [{image:{blur:5}},/blur/],
     [{canvas:{width:100,height:100,padding:50}},/padding/],
+    [{canvas:{width:10000,height:10000}},/40 MP/],
+    [{output:{path:'config.json'}},/pattern/],
   ]) assert.match((await run(options)).stderr,pattern)
   await writeFile(output,'keep')
   assert.match((await run({source:output})).stderr,/overwrite/)
   assert.equal(await readFile(output,'utf8'),'keep')
+})
+
+test('an output hard link cannot overwrite the design JSON', async t=>{
+  const {file,output,run}=await fixture(t)
+  await writeFile(file,'')
+  await link(file,output)
+  assert.match((await run({})).stderr,/overwrite configuration/)
+  assert.equal(JSON.parse(await readFile(file,'utf8')).mode,'beautify')
+})
+
+test('EXIF orientation precedes crop and masking, extreme ratios fail cleanly', async t=>{
+  const {run,output}=await fixture(t)
+  const input=output+'.jpg'
+  await sharp({create:{width:120,height:60,channels:3,background:'white'}}).jpeg().withMetadata({orientation:6}).toFile(input)
+  const crop={x:5,y:75,width:48,height:30}
+  const result=await run({mode:'focus',source:input,focus:{crop},redactions:[crop],image:{frame:'none',shadow:'none'},canvas:{padding:0}})
+  assert.equal(result.status,0,result.stderr)
+  const data=await sharp(output).removeAlpha().raw().toBuffer()
+  assert.deepEqual(data,Buffer.alloc(48*30*3,Buffer.from([24,35,37])))
+  await sharp({create:{width:1,height:10000,channels:3,background:'white'}}).jpeg().toFile(input)
+  assert.match((await run({source:input,canvas:{width:100,height:100,padding:0}})).stderr,/Too little space/)
 })

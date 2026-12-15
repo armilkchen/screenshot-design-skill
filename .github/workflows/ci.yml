@@ -1,0 +1,30 @@
+name: Test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+      - name: Install native dependencies
+        run: npm ci --include=optional
+      - name: Test rendering, privacy and a fresh install
+        run: npm test
+        env:
+          SD_PORTABLE: '1'
+      - name: Smoke test the CLI
+        run: node scripts/render.mjs examples/configs/02-sage.json examples/configs/36-copy.json

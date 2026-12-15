@@ -10,7 +10,7 @@ const name = 'screenshot-design'
 const pkg = dir => JSON.parse(readFileSync(join(dir,'package.json'),'utf8'))
 
 function destinations(args) {
-  let agents = ['claude-code','codex','cursor']
+  let agents = ['codex']
   const dirs = []
   let project = false
   for (const arg of args) {
@@ -28,7 +28,8 @@ function destinations(args) {
     universal: join(root,'.agents','skills')
   }
   for (const agent of agents) if (!Object.hasOwn(paths,agent)) throw Error('Unknown agent: '+agent)
-  return [...new Set(dirs.length ? dirs : agents.map(a=>paths[a]))].map(dir=>resolve(dir,name))
+  const targets = dirs.length ? dirs.map(dir=>['custom',dir]) : agents.map(a=>[a,paths[a]])
+  return new Map(targets.map(([agent,dir])=>[resolve(dir,name),agent]))
 }
 
 function install(dest,force,skipDeps) {
@@ -49,7 +50,9 @@ function install(dest,force,skipDeps) {
       const run = spawnSync('npm',['ci','--include=optional','--no-audit','--no-fund'],{
         cwd:stage,stdio:'inherit',shell:process.platform==='win32'
       })
-      if (run.status!==0) throw run.error ?? Error('npm ci failed for '+dest)
+      if (run.status!==0) throw Error('npm ci failed for '+dest+'. Check npm access, network and Node version. Retry the same command. No replacement was made here.')
+      const check = spawnSync(process.execPath,['-e',"require('sharp'); require('ajv')"],{cwd:stage,encoding:'utf8'})
+      if (check.status!==0) throw Error('Cannot load Sharp or Ajv. Check native optional packages and CPU support. Existing installation unchanged. '+check.stderr.split('\n').find(line=>line.startsWith('Error:')))
     }
     if (previous) {
       // Keep backups outside the agent's discovery directory.
@@ -60,7 +63,10 @@ function install(dest,force,skipDeps) {
     }
     try { renameSync(stage,dest) }
     catch (err) {
-      if (backup) renameSync(backup,dest)
+      if (backup) {
+        try { renameSync(backup,dest) }
+        catch { throw Error('Restore the previous installation from '+backup+' to '+dest+' after closing files in use.') }
+      }
       throw err
     }
     console.log('Installed:',dest)
@@ -73,16 +79,25 @@ const args = process.argv.slice(2)
 if (args.includes('--help') || args.includes('-h')) {
   console.log(`npx --yes github:armilkchen/screenshot-design-skill [options]
   --global (default) or --project
-  --agents=claude-code,codex,cursor  Select one or more agents
+  --agents=claude-code,codex,cursor  Select one or more agents (default: codex)
   --dir=PATH   Use only this skills directory (repeatable)
   --force      Update an existing install and keep a backup
   --skip-deps  Copy only, without npm ci`)
 } else {
   try {
-    for (const dest of destinations(args)) install(dest,args.includes('--force'),args.includes('--skip-deps'))
-    console.log('Open a new agent session to use screenshot-design.')
+    const [major,minor] = process.versions.node.split('.').map(Number)
+    if (major<22 || (major===22 && minor<12)) throw Error('Install Node.js 22.12 or newer and try again.')
+    console.log('Screenshot Design v'+pkg(source).version)
+    for (const [dest,agent] of destinations(args)) {
+      console.log('Target: '+agent)
+      install(dest,args.includes('--force'),args.includes('--skip-deps'))
+    }
+    if (args.includes('--skip-deps')) console.log('Run npm ci in each installation directory before use.')
+    console.log('Open a new session and attach a screenshot. Try this prompt:')
+    console.log('Use screenshot-design to prepare this screenshot for a blog post. Keep the full UI and add no text.')
   } catch (error) {
     console.error(error.message)
+    console.error('Check the target directory and write permissions. Run with --help for installation options.')
     process.exitCode = 1
   }
 }

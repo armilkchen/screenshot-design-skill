@@ -71,6 +71,14 @@ test('each step masks before crop, wraps escaped text and protects all inputs',a
   let masked=0
   for (let i=0;i<data.length;i+=3) if(data[i]===24 && data[i+1]===35 && data[i+2]===37) masked++
   assert.ok(masked>=36000)
+  delete config.tutorial.steps[1].redactions
+  config.tutorial.steps[1].sourceScale=2
+  const mixed=await run(config)
+  assert.equal(mixed.status,0,mixed.stderr)
+  const pixels=await sharp(out).removeAlpha().raw().toBuffer()
+  let count=0
+  for(let i=0;i<pixels.length;i+=3) if(pixels[i]===24 && pixels[i+1]===35 && pixels[i+2]===37) count++
+  assert.equal(count,180*100+90*50)
   config.tutorial.steps[1].source=out
   assert.match((await run(config)).stderr,/overwrite/)
   assert.match((await run({...config,source})).stderr,/must NOT/)

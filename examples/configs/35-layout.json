@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "mode": "focus",
+  "source": "../inputs/garden.png",
+  "sourceScale": 2,
+  "canvas": {
+    "padding": 36,
+    "background": "warm"
+  },
+  "image": {
+    "frame": "card",
+    "radius": 10,
+    "shadow": "soft"
+  },
+  "focus": {
+    "crop": {
+      "x": 1040,
+      "y": 282,
+      "width": 2220,
+      "height": 1720
+    },
+    "spotlight": true,
+    "targets": [
+      {
+        "rect": {
+          "x": 2678,
+          "y": 1177,
+          "width": 268,
+          "height": 462
+        },
+        "zoom": {
+          "x": 1680,
+          "y": 1040,
+          "scale": 1.8
+        },
+        "arrowFrom": {
+          "x": 2180,
+          "y": 1450
+        }
+      }
+    ]
+  },
+  "output": {
+    "path": "../outputs/35-layout.png"
+  }
+}
