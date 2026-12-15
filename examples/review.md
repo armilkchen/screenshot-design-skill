@@ -82,3 +82,7 @@
 | [柔和渐变](configs/30-gradient.json) | [30-gradient](outputs/30-gradient.png) |
 | [透明底](configs/31-transparent.json) | [31-transparent](outputs/31-transparent.png) |
 | [自定义浅紫](configs/32-lilac.json) | [32-lilac](outputs/32-lilac.png) |
+
+## 遮挡效果对照
+
+[33 马赛克](configs/33-mosaic.json)沿用 [10 实色](configs/10-private.json) 的两处模拟数据和取景范围。[马赛克成品](outputs/33-mosaic.png)可见行长和灰度变化，发送按钮与步骤条保持清晰。敏感数据使用[实色成品](outputs/10-private.png)中的完全覆盖方式。

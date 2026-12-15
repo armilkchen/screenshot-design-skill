@@ -26,14 +26,19 @@ export async function prepare(input,size,focus={},redactions=[],numbered=false,q
   const full = {x:0,y:0,width:size.width,height:size.height}
   const {crop=full,targets=[],accent='#006955',spotlight=false} = focus
   check(crop,full,'crop')
-  // Materialize opaque masks before deriving ANY crop, resize or inset.
-  if (redactions.length) {
-    const masks = redactions.map((r,i)=>{
-      check(r,full,'redactions/'+i)
-      return `<rect x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}" fill="#182325"/>`
-    })
-    const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${full.width}" height="${full.height}">${masks.join('')}</svg>`)
-    input = sharp(await input.composite([{input:mask}]).png().toBuffer())
+  redactions.forEach((r,i)=>check(r,full,'redactions/'+i))
+  // Exclude secrets from mosaic sampling, then keep solid masks on top at overlaps.
+  const masks = redactions.filter(r=>r.style!=='mosaic').map(r=>
+    `<rect x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}" fill="#182325"/>`)
+  const solids = masks.length ? [{input:Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${full.width}" height="${full.height}">${masks.join('')}</svg>`)}] : []
+  if (solids.length) input = sharp(await input.composite(solids).png().toBuffer())
+  for (const r of redactions.filter(r=>r.style==='mosaic')) {
+    const {width,height,x:left,y:top} = r
+    const blocks = n=>Math.max(1,Math.round(n/(10*d)))
+    const small = await input.clone().extract(extract(r)).flatten({background:'#fff'})
+      .resize(blocks(width),blocks(height),{fit:'fill'}).png().toBuffer()
+    const tile = await sharp(small).resize(width,height,{fit:'fill',kernel:'nearest'}).png().toBuffer()
+    input = sharp(await input.composite([{input:tile,left,top},...solids]).png().toBuffer())
   }
   if (!targets.length) return focus.crop ? input.extract(extract(crop)) : input
   const {width,height} = crop

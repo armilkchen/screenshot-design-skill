@@ -163,7 +163,7 @@
       "minItems": 1,
       "maxItems": 16,
       "items": {
-        "$ref": "#/definitions/rect"
+        "$ref": "#/definitions/redaction"
       }
     },
     "focus": {
@@ -297,6 +297,18 @@
         }
       }
     },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "x": { "$ref": "#/definitions/rect/properties/x" },
+        "y": { "$ref": "#/definitions/rect/properties/y" },
+        "width": { "$ref": "#/definitions/rect/properties/width" },
+        "height": { "$ref": "#/definitions/rect/properties/height" },
+        "style": { "enum": ["solid", "mosaic"], "default": "solid" }
+      }
+    },
     "target": {
       "type": "object",
       "additionalProperties": false,
@@ -408,12 +420,7 @@
           "$ref": "#/definitions/focus"
         },
         "redactions": {
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 16,
-          "items": {
-            "$ref": "#/definitions/rect"
-          }
+          "$ref": "#/properties/redactions"
         },
         "caption": {
           "$ref": "#/definitions/caption"

@@ -22,6 +22,27 @@ test('opaque redaction precedes nonzero crop, spotlight and inset',async()=>{
   assert.ok(pixel(100,110)[0]<200)
 })
 
+test('mosaic samples only masked pixels at overlaps and survives crop',async()=>{
+  const solid = {x:54,y:50,width:8,height:40,style:'solid'}
+  const mosaic = {...rect,style:'mosaic'}
+  async function render(color,regions) {
+    const data = Buffer.alloc(size.width*size.height*3,255)
+    for(let y=50;y<90;y++) for(let x=40;x<80;x++){
+      const i=(y*size.width+x)*3
+      data.fill(x>=54 && x<62 ? color : (x%2)*255,i,i+3)
+    }
+    const view = await prepare(sharp(data,{raw:{...size,channels:3}}),size,{crop},regions)
+    return view.removeAlpha().raw().toBuffer()
+  }
+  const a = await render(0,[solid,mosaic])
+  assert.deepEqual(a,await render(255,[mosaic,solid]))
+  const pixel = x=>[...a.subarray((30*260+x)*3,(30*260+x+1)*3)]
+  assert.deepEqual(pixel(19),[255,255,255])
+  assert.deepEqual(pixel(20),pixel(21))
+  assert.ok(pixel(20)[0]>0 && pixel(20)[0]<255)
+  assert.deepEqual(pixel(35),[24,35,37])
+})
+
 test('invalid bounds and collisions fail before export',async()=>{
   for (const [extra,pattern] of [
     [{number:{x:52,y:66,value:1}},/overlaps/],
@@ -33,7 +54,7 @@ test('invalid bounds and collisions fail before export',async()=>{
 })
 
 test('all focus examples match their saved UI regions',async()=>{
-  for (const id of ['07-sidebar','08-layout','09-zoom','10-private']) {
+  for (const id of ['07-sidebar','08-layout','09-zoom','10-private','33-mosaic']) {
     const c = await load('examples/configs/'+id+'.json')
     const input = sharp(c.source)
     const view = await prepare(input.autoOrient(),(await input.metadata()).autoOrient,c.focus,c.redactions)
