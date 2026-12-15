@@ -20,7 +20,7 @@
     "README.md",
     "LICENSE",
     "package.json",
-    "package-lock.json",
+    "npm-shrinkwrap.json",
     "scripts",
     "references",
     "examples",

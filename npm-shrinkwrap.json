@@ -7,9 +7,13 @@
     "": {
       "name": "screenshot-design",
       "version": "0.1.0",
+      "license": "MIT",
       "dependencies": {
         "ajv": "8.20.0",
         "sharp": "0.35.6"
+      },
+      "bin": {
+        "screenshot-design": "scripts/install.mjs"
       },
       "engines": {
         "node": ">=22.12"

@@ -1,275 +1,176 @@
-# Screenshot Design
-
-**Turn raw screenshots into publication-ready visuals with your AI agent.**
-
-面向 Claude Code、Codex 等 AI Agent 的截图设计 Skill：用真实截图做信息源，用确定性代码做渲染，输出可直接发布的 PNG。
-
-它不是在线图片编辑器，也不会用 AI 重绘产品界面。文字、按钮、图标、数据和当前操作状态都会保留在原截图里。
-
-```text
-用户用自然语言描述需求
-        ↓
-Agent 理解场景、构图与清晰度
-        ↓
-生成可复用的 JSON 配置
-        ↓
-本地渲染引擎导出 PNG
-        ↓
-Agent 打开成品复核，必要时调整后重渲
-```
-
-## 效果一览
-
-同一张产品截图，可以只做轻量美化，也可以做成教程、聚焦或高清局部放大。
-
-| 模式 | 适合做什么 | 示例 |
-|---|---|---|
-| Beautify | 博客配图、社交发布、产品概览 | [完整编辑器](examples/outputs/02-sage.png) · [浏览器外框](examples/outputs/03-browser.png) · [深色仪表盘](examples/outputs/17-dashboard.png) |
-| Focus | 突出功能区、裁切无关内容、隐私遮挡 | [侧栏聚焦](examples/outputs/08-layout.png) · [局部放大](examples/outputs/09-zoom.png) · [敏感信息遮挡](examples/outputs/10-private.png) |
-| Tutorial | 操作编号、图文步骤、多图组合 | [简洁编号](examples/outputs/11-markers.png) · [左图右文](examples/outputs/13-sidebar.png) · [多步骤](examples/outputs/14-steps.png) |
-| High Fidelity | 2×–4× 原生截图、高清局部、可读性检查 | [低清对照](examples/outputs/21-low.png) · [4× 元素](examples/outputs/22-retina.png) · [高清组合](examples/outputs/23-hires.png) |
+<h1 align="center">Screenshot Design</h1>
 
 <p align="center">
-  <img src="examples/outputs/02-sage.png" alt="Beautify: sage background product overview" width="720" />
+  让 Codex、Claude Code 或 Cursor 把真实截图做成教程、博客和社交配图。
 </p>
 
 <p align="center">
-  <img src="examples/outputs/08-layout.png" alt="Focus: spotlight on layout panel" width="360" />
-  &nbsp;
-  <img src="examples/outputs/13-sidebar.png" alt="Tutorial: screenshot with step captions" width="360" />
+  <a href="#安装">安装</a> · <a href="#用法">用法</a> · <a href="#示例">示例</a> · <a href="#高清截图">高清截图</a> · <a href="#本地渲染">本地渲染</a>
 </p>
+
+> 帮我把这张手机截图做成一张教程图。标出在哪里续写、怎么选分格数、点哪里发送。把说明放在右边，别挡住按钮。
 
 <p align="center">
-  <img src="examples/outputs/21-low.png" alt="Low-res zoom comparison" width="360" />
-  &nbsp;
-  <img src="examples/outputs/23-hires.png" alt="High-res capture and zoom" width="360" />
+  <img src="examples/outputs/13-sidebar.png" width="790" alt="StoryState 续写教程。左侧是带三个编号的真实手机界面，右侧逐项说明输入、分格和发送。">
+  <br>
+  <a href="examples/inputs/mobile-plan.jpg">原图</a> · <a href="examples/configs/13-sidebar.json">设计配置</a> · <a href="examples/outputs/13-sidebar.png">完整 PNG</a>
 </p>
 
-更多案例、配置和评审记录见 [examples/review.md](examples/review.md)。
+你告诉 Agent 这张图给谁看、想突出哪里。它会查看截图，选择裁剪范围和标注位置，调用本地脚本生成 PNG，再打开成品检查。**界面里的文字、图标和数据都来自截图**，渲染过程不调用生图模型。
 
-## 功能
-
-### Beautify（基础美化）
-
-- 背景预设：Neutral、Warm、Cool、Sage、Dark、Gradient、Transparent，也支持自定义颜色
-- 圆角、阴影、边框、画布留白
-- 极简卡片 / 窗口 / 浏览器装饰外框
-- 输出比例：Auto、Original、16:9、4:3、3:2、1:1、4:5、9:16，或自定义宽高
-- 默认不添加文字、箭头或操作指引
-
-### Focus（局部聚焦）
-
-- 裁剪无关区域，保留必要上下文
-- 矩形高亮、聚光弱化、多区域标注
-- 局部放大与引导箭头
-- 敏感信息实色遮挡（邮箱、Token、业务数据等）
-
-### Tutorial（教程布局）
-
-- A：原图 + 简洁编号
-- B：完整截图 + 局部放大
-- C：左侧截图 + 右侧步骤说明
-- D：多张真实截图横排或竖排
-- 自动编号避让、禁止遮挡区域、中英混排换行
-
-### High Fidelity（高清）
-
-- 1× / 2× / 3× / 4× 原生截图策略
-- DOM 元素单独高清截取，避免把糊图硬放大
-- `sourceScale` 与 `output.scale` 分离，标注按目标分辨率绘制
-- 原图像素不足、局部放大不够、展示尺寸字高过小都会给出警告
-- 可选轻微锐化与 PNG 无损压缩
-
-### 设计决策，而不只是滤镜
-
-Skill 会提示 Agent：
-
-- 先判断用途，再选模式；简单操作不必做成复杂信息图
-- 同一系列图片优先复用已确认的 JSON，避免不同 Agent 选出不同留白
-- 横竖截图同页时统一背景、圆角、阴影和标注风格，允许原始比例不同
-- 先看最终展示宽度下的可读性，再决定是否重截、紧裁或拆步骤
+每张成品都配一份 JSON。产品改版后，换上新截图，核对按钮位置，就能沿用原来的配色、留白和排版。
 
 ## 安装
 
-需要 **Node.js 22.12+** 和 npm。
-
-### 一条命令（推荐）
-
-全局安装到 Claude Code、Codex 和 Cursor，并自动执行 `npm ci`：
+需要 **Node.js 22.12 或更高版本**、npm 和 Git。在终端运行下面这条命令，为当前用户安装到 Codex、Claude Code 和 Cursor。安装器会一并装好渲染依赖。
 
 ```sh
-npx --yes github:armilkchen/screenshot-design-skill --force
+npx --yes github:armilkchen/screenshot-design-skill
 ```
 
-只装当前项目：
+只用 Codex，可以把安装范围限定到当前项目。在项目根目录运行下面的命令。
 
 ```sh
-npx --yes github:armilkchen/screenshot-design-skill --force --project
+npx --yes github:armilkchen/screenshot-design-skill --project --agents=codex
 ```
 
-只装指定 Agent：
+安装后新开一个 Agent 会话。已有截图就可以直接用，无需安装浏览器或额外配置模型 API。
 
-```sh
-npx --yes github:armilkchen/screenshot-design-skill --force --agents=codex
-```
+<details>
+<summary>选择其他工具、更新或手动安装</summary>
 
-也可用社区通用的 skills CLI（装完后仍需在 Skill 目录执行一次 `npm ci`，因为本 Skill 依赖 Sharp）：
+- 去掉 `--project` 可安装到个人目录。`--agents` 接受 `codex`、`claude-code` 和 `cursor`，多个名称用逗号分隔。
+- 更新时在原命令末尾加 `--force`。安装器会先准备新版本，再把旧目录移到终端显示的备份位置。更新后如需独立截图，请重新安装可选的 Playwright。
+- Windows PowerShell 若不允许运行 npm 脚本，可用 `npx.cmd` 和 `npm.cmd`。
+- 使用社区 CLI 时运行 `npx skills add armilkchen/screenshot-design-skill -g`，然后到它显示的 Skill 目录执行 `npm ci`，安装 Sharp 和 Ajv。
 
-```sh
-npx skills add armilkchen/screenshot-design-skill -g
-```
+手动安装时，将仓库放到下列任一目录，确认 `SKILL.md` 就在该目录下，再进入目录运行 `npm ci`。
 
-### 手动安装
-
-把仓库放到对应目录后，进入该目录执行 `npm ci`：
-
-| Agent | 全局目录 | 项目目录 |
-|---|---|---|
+| 工具 | 当前用户 | 当前项目 |
+| --- | --- | --- |
+| Codex | `~/.codex/skills/screenshot-design/` | `.agents/skills/screenshot-design/` |
 | Claude Code | `~/.claude/skills/screenshot-design/` | `.claude/skills/screenshot-design/` |
-| Codex | `~/.codex/skills/screenshot-design/` 或 `~/.agents/skills/screenshot-design/` | `.agents/skills/screenshot-design/` |
-| Cursor | `~/.cursor/skills/screenshot-design/` 或 `~/.agents/skills/screenshot-design/` | `.agents/skills/screenshot-design/` |
+| Cursor | `~/.cursor/skills/screenshot-design/` | `.cursor/skills/screenshot-design/` |
 
-确认 `SKILL.md` 直接位于该目录下。不要把其他操作系统生成的 `node_modules` 拷过来。
+设置过 `CODEX_HOME` 时，Codex 个人安装路径为 `$CODEX_HOME/skills/screenshot-design/`。
 
-可选：若要用内置 Playwright 截图脚本，再安装：
+</details>
+
+## 用法
+
+把图片拖进对话，或给出文件路径。下面的请求任选一条就能试。
+
+**Codex**
+
+```text
+$screenshot-design 把 input.png 做成 4:3 的博客配图。保留整个界面，用跟主按钮相近的浅色背景，不加文字。
+```
+
+**Claude Code**
+
+```text
+/screenshot-design 帮我突出编辑器右侧的 Layout 面板。其他地方压暗一点，读者还得看得出面板在哪。
+```
+
+**Cursor 或其他支持 Skill 的工具**
+
+```text
+使用 screenshot-design，把这三张截图按操作顺序竖排，每步写一句中文说明。读者主要用手机看。
+```
+
+想改上一张图，可以接着说「沿用刚才的 JSON，背景改成暖白，去掉阴影，另存一份」。建议把原图、配置和成品放在同一个项目里，便于下次重做。
+
+## 示例
+
+### 产品配图 · Beautify
+
+保留完整界面，让背景呼应产品的主色。下面这张图采用 3:2 画布，截图本身没有被拉伸。
+
+[![StoryState 编辑器全景，灰绿背景与界面主色呼应](examples/outputs/02-sage.png)](examples/configs/02-sage.json)
+
+同一张[原始截图](examples/inputs/story.jpg)还可以做成 [暖白窄边](examples/outputs/01-paper.png) · [浏览器外框](examples/outputs/03-browser.png) · [16:9 深色横版](examples/outputs/04-wide.png) · [4:3 冷灰窗口](examples/outputs/05-ink.png)。
+
+### 指出位置 · Focus
+
+如果读者要找「在哪里设置布局」，就保留整个编辑器。只想对照六个选项，可以[单独裁出右栏](examples/outputs/07-sidebar.png)。
+
+[![保留编辑器上下文，右侧布局面板保持明亮](examples/outputs/08-layout.png)](examples/configs/08-layout.json)
+
+公开分享前，可以用[实色遮挡](examples/outputs/10-private.png)隐藏指定区域。遮挡会先于裁剪和放大生效。**请核对所有敏感信息出现的位置**，特别是头像、通知和重复出现的账号。发布时只分享检查过的成品，原图和配置留在本地。
+
+### 操作步骤 · Tutorial
+
+同一个页面上的操作，可以像开头那样在右侧写说明，也可以[只加编号](examples/outputs/11-markers.png)。跨页面的操作可以每步用一张图。下面是同一组素材的宽屏版，手机阅读可用[竖排版](examples/outputs/14-steps.png)。
+
+[![三张局部截图横向排列，分别展示输入情节、核对角色、下载页面](examples/outputs/15-row.png)](examples/configs/15-row.json)
+
+[查看全部案例、可复用配置和设计取舍](examples/review.md) · [横竖图混排指南](references/placement.md)
+
+## 高清截图
+
+下面两张图的输出尺寸相同。注意右侧放大按钮里的「漫画生成器」几个字。
+
+**从 1× 截图里裁出按钮，再放大**
+
+[![单倍截图放大后，按钮中文字的边缘发虚](examples/outputs/21-low.png)](examples/configs/21-low.json)
+
+**用 2× 截图展示页面，单独以 4× 截取按钮**
+
+[![相同构图中使用高清元素截图，中文笔画更清晰](examples/outputs/23-hires.png)](examples/configs/23-hires.json)
+
+这个按钮在页面上占 186 × 46 CSS 像素。4× 截图拿到了 744 × 184 个真实像素。拿到的原图如果已经模糊，提高导出倍率也补不回缺失的细节。
+
+如果文字清楚却太小，试试[缩小取景范围](examples/outputs/24-compact.png)。在 720 像素宽的文档里，原按钮的预计字号从 11.4 像素提高到了 14.1 像素。
+
+需要重新截图时，可使用 Agent 当前的浏览器。项目也提供[可选的 Playwright 截图脚本](references/quality.md)，适合能直接打开的页面。已登录的界面请在原会话里截图。
+
+## 本地渲染
+
+想先看看效果，可以直接用仓库里的配置生成一张图。克隆仓库后执行渲染命令，生成的 PNG 保存在 [examples/outputs/02-sage.png](examples/outputs/02-sage.png)。
 
 ```sh
-npm install --no-save --package-lock=false playwright@1.61.0
-npx playwright install chromium
-```
-
-基础美化、聚焦和教程渲染不依赖 Playwright。已有截图时可以直接使用。
-
-## 使用
-
-### 用自然语言调用
-
-安装后，对新开的 Agent 会话说：
-
-```text
-使用 screenshot-design，帮我把这张截图美化一下，保持产品原来的配色，不添加任何文字。
-```
-
-```text
-使用 screenshot-design，把截图调整成 4:3，适合发到 X。
-```
-
-```text
-使用 screenshot-design，突出右侧的 Layout 设置区域。
-```
-
-```text
-使用 screenshot-design，做一张带局部放大和操作编号的教程配图。
-```
-
-Codex 也可以：
-
-```text
-$screenshot-design 把 input.png 做成 4:3 的灰绿背景配图，不加文字，保存 PNG 和 JSON。
-```
-
-Claude Code 也可以：
-
-```text
-/screenshot-design 把 input.png 做成 4:3 的灰绿背景配图，不加文字，保存 PNG 和 JSON。
-```
-
-Agent 会生成 JSON 配置、调用渲染脚本，并打开成品检查。同一系列图需要严格一致时，把已确认的基准 JSON 一并提供，明确复用留白、配色和外框。
-
-### 本地直接渲染
-
-在 Skill 目录：
-
-```sh
+git clone https://github.com/armilkchen/screenshot-design-skill.git
+cd screenshot-design-skill
 npm ci
 node scripts/render.mjs examples/configs/02-sage.json
-node scripts/render.mjs examples/configs/09-zoom.json
-node scripts/render.mjs examples/configs/13-sidebar.json examples/configs/14-steps.json
-npm test
-npm run review
 ```
 
-可一次传入多个配置。渲染前自动校验；配置错误会标出字段，任意失败退出码为 1。已有目标 PNG 会被覆盖，原截图受保护。
+换成自己的截图时，把下面的内容保存为 `design.json`，与 `input.png` 放在同一目录。然后在 Skill 目录执行 `node scripts/render.mjs design.json`（配置在其他目录时传入完整路径）。
 
-Windows PowerShell 若禁用 npm 脚本，可用 `npm.cmd`。
-
-## 工作方式
-
-| 层级 | 谁来做 | 做什么 |
-|---|---|---|
-| Capture | 宿主浏览器 / 本地文件 / 可选 `capture.mjs` | 获取真实截图，必要时按 2×–4× 采样 |
-| Design | 宿主 AI Agent | 选模式、比例、裁剪、标注，写出 JSON |
-| Render | Node.js + Sharp + SVG | 按配置确定性导出 PNG |
-| Review | 宿主 AI Agent | 打开成品，检查构图、清晰度、遮挡和可读性 |
-
-相同配置在同一运行环境下应得到一致结果。不要让 Agent 每次临时编写新的图片处理代码。
-
-## 配置约定
-
-复制 [案例配置](examples/configs/01-paper.json)，按 [Draft 7 Schema](references/configuration.schema.json) 修改。输入支持 PNG、JPEG、WebP；输出为 PNG。尺寸按 EXIF 方向修正。
-
-画布与外框参数为逻辑像素，导出时乘 `output.scale`。裁剪、遮挡和标注坐标始终使用原图像素。原点在左上，向右、向下为正。
-
-对 2× 原图同时设 `sourceScale: 2` 和 `output.scale: 2`，可得到与原始 UI 像素匹配的高清输出。固定 1600 × 1200 画布在 2× 时生成 3200 × 2400 PNG。用户指定最终像素尺寸时按最终尺寸倒推画布。旧配置默认 1×。
-
-常用字段：
-
-- `canvas.ratio`：默认 `auto`。另有 `original`、`16:9`、`4:3`、`3:2`、`1:1`、`4:5`、`9:16`。指定 `width` 和 `height` 时省略 `ratio`。预设数字比例向外扩展到精确整倍数。
-- `padding`：默认原图短边的 6%。自定义小画布请相应减小。
-- `align`：默认 `center`，可选 `top`、`bottom`、`left`、`right`。
-- `background`：默认 `neutral`，可选 `warm`、`cool`、`sage`、`dark`、`gradient`、`transparent` 或 `#RRGGBB`。
-- `image.frame`：默认 `card`，另有 `none`、`window`、`browser`。
-- `radius` / `shadow`：默认圆角 14、阴影 `soft`；`none` 外框时圆角默认 0。
-
-路径相对于 JSON 文件解析。移动配置时保持相对路径，或改用绝对路径。
-
-教程模式支持单图编号、放大、右侧步骤栏和多截图横排或竖排。中文依赖本机字体，建议安装微软雅黑、苹方或 Noto Sans CJK SC。字体变化可能改变字形、换行和成品尺寸。
-
-更细的规则：
-
-- [清晰度与截图策略](references/quality.md)
-- [设计决策指南](references/design.md)
-- [聚焦与遮挡](references/focus.md)
-- [教程布局](references/tutorial.md)
-- [横竖图同页排版](references/placement.md)
-
-## 设计原则
-
-1. **保留真实 UI。** 不重绘界面，不改按钮文案，不伪造产品状态。
-2. **不要过度设计。** 用户没要求、也没有实际价值的文字和箭头，默认不加。
-3. **视觉质量优先。** 构图、留白、层级和可读性，比单纯加圆角阴影更重要。
-4. **配置可复现。** 每张成品对应一份 JSON，方便修改和批量回归。
-5. **本地、低依赖。** 不依赖付费云端生图服务，不引入额外大模型 API。
-
-## 开发与回归
-
-```sh
-npm test
-npm run review
+```json
+{
+  "version": "1.0",
+  "mode": "beautify",
+  "source": "./input.png",
+  "canvas": { "ratio": "4:3", "background": "sage", "padding": 32 },
+  "image": { "frame": "card", "radius": 12, "shadow": "soft" },
+  "output": { "path": "./output/share.png" }
+}
 ```
 
-`npm run review` 会把复现配置和候选 PNG 写到系统临时目录，与已保存基准对比尺寸及解码后的 RGBA，不改基准。出现差异时输出两份路径并返回非零退出码。先并排目检，再决定是否更新基准。
+支持静态 PNG、JPEG 和 WebP，输出为 PNG。路径相对于 JSON 文件解析。已有的同名成品会被覆盖，脚本会拒绝覆盖输入截图。
 
-排错：
+<details>
+<summary>配置速查与排错</summary>
 
-- 找不到 sharp 或原生模块：检查 Node 版本，在安装目录运行 `npm ci --include=optional`
-- 找不到图片：检查相对 JSON 的路径
-- 坐标不准：先核对截图实际像素、方向和裁剪范围
-- 编号没空间：手动定位，或扩大裁剪范围 / 拆成多步
+| 设置 | 用法 |
+| --- | --- |
+| `canvas.ratio` | 默认 `auto`。可选 `original`、`16:9`、`4:3`、`3:2`、`1:1`、`4:5`、`9:16`。自定义 `width` 和 `height` 时省略比例。 |
+| `canvas.background` | `neutral`、`warm`、`cool`、`sage`、`dark`、`gradient`、`transparent` 或 `#RRGGBB`。 |
+| `canvas.padding`、`canvas.align` | 控制最小留白和对齐方式，默认居中。 |
+| `image.frame` | `none`、`card`、`window`、`browser`。需要完整保留四角时选 `none` 并设 `radius` 为 0。 |
+| `sourceScale`、`output.scale` | 分别控制原图采样倍率与输出倍率。1600 × 1200 的画布按 2× 导出得到 3200 × 2400 PNG。 |
 
-当前自动化测试覆盖渲染与回归；macOS 和 Linux 的像素级一致性尚未完整实测。跨平台原生库可能产生细微像素差异。
+画布与外框使用逻辑像素。裁剪、遮挡和标注使用方向修正后的原始截图像素，以左上角为原点。中文排版需要本机中文字体。Sharp 加载失败时检查 Node.js 版本，在安装目录运行 `npm ci --include=optional`。
 
-## 明确不做的事
+[JSON Schema](references/configuration.schema.json) · [设计指南](references/design.md) · [标注与遮挡](references/focus.md) · [教程布局](references/tutorial.md)
 
-- 不做 SaaS 网站、在线编辑器或账号系统
-- 不用 AI 生图模型重绘 UI
-- 不做复杂 3D 设备样机
-- 不追求一次性覆盖所有截图场景
+</details>
 
-目标是做一个自己愿意长期使用的高质量 Skill：简单、好看、智能、真实、可重复、低成本。
+## 开发与验证
 
-## 许可与素材说明
+`npm test` 运行自动化测试。`npm run review` 在临时目录重渲染示例，逐像素比较基准 PNG，不覆盖原文件。字体和原生库版本可能影响结果，出现差异时请对照两张图片检查。
 
-本项目代码与文档采用 [MIT License](LICENSE)。
+## 许可
 
-`examples/` 中的截图来自本地评测（含 StoryState 文档素材与公开 UI 示例），仅用于展示渲染效果与回归测试。二次分发或商用这些素材前，请自行确认原素材授权与隐私内容。
+代码和文档采用 [MIT 许可](LICENSE)。示例中的 StoryState 界面、漫画和 [shadcn/ui 仪表盘](https://ui.shadcn.com/examples/dashboard) 用于演示和测试。项目的 MIT 许可不包含这些素材的再分发授权。
