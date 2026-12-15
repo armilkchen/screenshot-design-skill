@@ -93,37 +93,43 @@ Skill 会提示 Agent：
 
 需要 **Node.js 22.12+** 和 npm。
 
-### Codex
+### 一条命令（推荐）
 
-把整个 `screenshot-design` 目录放到：
-
-```text
-~/.codex/skills/screenshot-design/
-```
-
-或项目内：
-
-```text
-.agents/skills/screenshot-design/
-```
-
-然后在该目录执行一次：
+全局安装到 Claude Code、Codex 和 Cursor，并自动执行 `npm ci`：
 
 ```sh
-npm ci
+npx --yes github:armilkchen/screenshot-design-skill --force
 ```
 
-### Claude Code
+只装当前项目：
 
-放到：
-
-```text
-.claude/skills/screenshot-design/
+```sh
+npx --yes github:armilkchen/screenshot-design-skill --force --project
 ```
 
-同样执行一次 `npm ci`。
+只装指定 Agent：
 
-确认 `SKILL.md` 直接位于该目录下。不要把其他操作系统生成的 `node_modules` 拷过来；在目标机器上重新安装依赖。
+```sh
+npx --yes github:armilkchen/screenshot-design-skill --force --agents=codex
+```
+
+也可用社区通用的 skills CLI（装完后仍需在 Skill 目录执行一次 `npm ci`，因为本 Skill 依赖 Sharp）：
+
+```sh
+npx skills add armilkchen/screenshot-design-skill -g
+```
+
+### 手动安装
+
+把仓库放到对应目录后，进入该目录执行 `npm ci`：
+
+| Agent | 全局目录 | 项目目录 |
+|---|---|---|
+| Claude Code | `~/.claude/skills/screenshot-design/` | `.claude/skills/screenshot-design/` |
+| Codex | `~/.codex/skills/screenshot-design/` 或 `~/.agents/skills/screenshot-design/` | `.agents/skills/screenshot-design/` |
+| Cursor | `~/.cursor/skills/screenshot-design/` 或 `~/.agents/skills/screenshot-design/` | `.agents/skills/screenshot-design/` |
+
+确认 `SKILL.md` 直接位于该目录下。不要把其他操作系统生成的 `node_modules` 拷过来。
 
 可选：若要用内置 Playwright 截图脚本，再安装：
 

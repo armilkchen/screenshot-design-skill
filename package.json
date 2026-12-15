@@ -12,6 +12,20 @@
     "url": "https://github.com/armilkchen/screenshot-design-skill/issues"
   },
   "homepage": "https://github.com/armilkchen/screenshot-design-skill#readme",
+  "bin": {
+    "screenshot-design": "./scripts/install.mjs"
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "package.json",
+    "package-lock.json",
+    "scripts",
+    "references",
+    "examples",
+    "tests"
+  ],
   "keywords": [
     "screenshot",
     "design",
@@ -25,7 +39,8 @@
   "scripts": {
     "test": "node --test",
     "review": "node scripts/review.mjs",
-    "render": "node scripts/render.mjs"
+    "render": "node scripts/render.mjs",
+    "install-skill": "node scripts/install.mjs"
   },
   "engines": {
     "node": ">=22.12"
