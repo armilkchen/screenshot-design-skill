@@ -137,6 +137,7 @@ function isCompleteSkill(dir) {
   return (
     existsSync(join(dir, 'SKILL.md')) &&
     existsSync(join(dir, 'package.json')) &&
+    existsSync(join(dir, 'package-lock.json')) &&
     existsSync(join(dir, 'scripts', 'render.mjs'))
   );
 }
@@ -239,14 +240,17 @@ function copySkill(sourceDir, dest, force) {
 
 function runNpmCi(dest) {
   const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const result = spawnSync(npm, ['ci', '--include=optional'], {
+  const args = existsSync(join(dest, 'package-lock.json'))
+    ? ['ci', '--include=optional']
+    : ['install', '--include=optional'];
+  const result = spawnSync(npm, args, {
     cwd: dest,
     stdio: 'inherit',
     shell: process.platform === 'win32',
     env: process.env,
   });
   if (result.status !== 0) {
-    throw new Error(`npm ci failed in ${dest}`);
+    throw new Error(`${args[0] === 'ci' ? 'npm ci' : 'npm install'} failed in ${dest}`);
   }
 }
 
