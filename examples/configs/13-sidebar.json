@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "mode": "tutorial",
+  "source": "../inputs/mobile-plan.jpg",
+  "focus": {
+    "crop": {
+      "x": 0,
+      "y": 150,
+      "width": 370,
+      "height": 309
+    },
+    "targets": [
+      {
+        "rect": {
+          "x": 35,
+          "y": 313,
+          "width": 300,
+          "height": 51
+        },
+        "number": {
+          "x": 320,
+          "y": 281,
+          "value": 1
+        }
+      },
+      {
+        "rect": {
+          "x": 29,
+          "y": 395,
+          "width": 87,
+          "height": 45
+        }
+      },
+      {
+        "rect": {
+          "x": 292,
+          "y": 392,
+          "width": 50,
+          "height": 50
+        },
+        "number": {
+          "x": 267,
+          "y": 385,
+          "value": 3
+        }
+      }
+    ]
+  },
+  "tutorial": {
+    "layout": "sidebar",
+    "steps": [
+      {
+        "title": "续写情节",
+        "text": "在输入框中描述接下来发生的事。"
+      },
+      {
+        "title": "设置分格数",
+        "text": "点 Panels 旁的数字选择分格数。"
+      },
+      {
+        "title": "发送",
+        "text": "确认内容后，点右下角的纸飞机。"
+      }
+    ]
+  },
+  "canvas": {
+    "padding": 18,
+    "background": "sage"
+  },
+  "image": {
+    "frame": "none",
+    "radius": 0,
+    "shadow": "none"
+  },
+  "output": {
+    "path": "../outputs/13-sidebar.png"
+  }
+}

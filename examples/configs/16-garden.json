@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "canvas": {
+    "background": "sage",
+    "padding": 12
+  },
+  "image": {
+    "frame": "none",
+    "radius": 0,
+    "shadow": "none"
+  },
+  "mode": "tutorial",
+  "tutorial": {
+    "layout": "steps",
+    "direction": "column",
+    "steps": [
+      {
+        "source": "../inputs/garden.png",
+        "caption": {
+          "title": "选择「宽开场」",
+          "text": "在版式列表中点 Four panels · Wide opening。"
+        },
+        "focus": {
+          "crop": {
+            "x": 2655,
+            "y": 1164,
+            "width": 586,
+            "height": 486
+          }
+        }
+      },
+      {
+        "source": "../inputs/garden.png",
+        "caption": {
+          "title": "预览四格构图",
+          "text": "上方横格交代场景，下方三格展开情节。"
+        },
+        "focus": {
+          "crop": {
+            "x": 1052,
+            "y": 280,
+            "width": 1334,
+            "height": 1695
+          }
+        }
+      },
+      {
+        "source": "../inputs/garden.png",
+        "caption": {
+          "title": "应用版式",
+          "text": "确认后点 Apply layout。点 Close 可退出。"
+        },
+        "focus": {
+          "crop": {
+            "x": 2663,
+            "y": 1860,
+            "width": 584,
+            "height": 114
+          }
+        }
+      }
+    ]
+  },
+  "output": {
+    "path": "../outputs/16-garden.png"
+  }
+}

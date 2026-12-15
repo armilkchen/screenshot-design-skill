@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "mode": "beautify",
+  "source": "../inputs/story.jpg",
+  "canvas": {
+    "padding": 84,
+    "ratio": "3:2",
+    "background": "sage"
+  },
+  "image": {
+    "frame": "card",
+    "shadow": "soft",
+    "radius": 16
+  },
+  "output": {
+    "path": "../outputs/02-sage.png"
+  }
+}

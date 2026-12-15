@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "mode": "beautify",
+  "source": "../inputs/story.jpg",
+  "canvas": {
+    "padding": 64,
+    "ratio": "4:3",
+    "background": "gradient",
+    "align": "center"
+  },
+  "image": {
+    "frame": "browser",
+    "shadow": "lift",
+    "radius": 18
+  },
+  "output": {
+    "path": "../outputs/03-browser.png"
+  }
+}

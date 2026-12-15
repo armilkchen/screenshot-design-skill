@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "mode": "beautify",
+  "source": "../inputs/story.jpg",
+  "canvas": {
+    "padding": 24,
+    "background": "warm"
+  },
+  "image": {
+    "frame": "card",
+    "shadow": "none",
+    "radius": 8
+  },
+  "output": {
+    "path": "../outputs/01-paper.png"
+  }
+}

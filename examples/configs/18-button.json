@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "canvas": {
+    "background": "warm",
+    "padding": 14
+  },
+  "image": {
+    "frame": "none",
+    "radius": 0,
+    "shadow": "none"
+  },
+  "mode": "focus",
+  "source": "../inputs/garden.png",
+  "focus": {
+    "crop": {
+      "x": 2957,
+      "y": 1866,
+      "width": 277,
+      "height": 103
+    }
+  },
+  "output": {
+    "path": "../outputs/18-button.png"
+  }
+}

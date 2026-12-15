@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "mode": "tutorial",
+  "tutorial": {
+    "layout": "steps",
+    "direction": "row",
+    "steps": [
+      {
+        "source": "../inputs/mobile-plan.jpg",
+        "focus": {
+          "crop": {
+            "x": 12,
+            "y": 212,
+            "width": 348,
+            "height": 242
+          }
+        },
+        "caption": {
+          "title": "填写续写内容",
+          "text": "输入情节，在 Panels 中选择分格数。"
+        }
+      },
+      {
+        "source": "../inputs/mobile-plan.jpg",
+        "focus": {
+          "crop": {
+            "x": 14,
+            "y": 508,
+            "width": 348,
+            "height": 294
+          }
+        },
+        "caption": {
+          "title": "核对故事和角色",
+          "text": "如需修改，点对应区域右侧的 Edit。"
+        }
+      },
+      {
+        "source": "../inputs/story.jpg",
+        "focus": {
+          "crop": {
+            "x": 876,
+            "y": 799,
+            "width": 395,
+            "height": 193
+          },
+          "targets": [
+            {
+              "rect": {
+                "x": 1015,
+                "y": 936,
+                "width": 119,
+                "height": 46
+              }
+            }
+          ]
+        },
+        "caption": {
+          "title": "下载完成的页面",
+          "text": "在桌面端预览下方点击 Download。"
+        }
+      }
+    ]
+  },
+  "canvas": {
+    "padding": 18,
+    "background": "sage"
+  },
+  "image": {
+    "frame": "none",
+    "radius": 0,
+    "shadow": "none"
+  },
+  "output": {
+    "path": "../outputs/15-row.png"
+  }
+}

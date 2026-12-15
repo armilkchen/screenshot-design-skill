@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "mode": "tutorial",
+  "source": "../inputs/layout.png",
+  "focus": {
+    "targets": [
+      {
+        "rect": {
+          "x": 556,
+          "y": 64,
+          "width": 74,
+          "height": 102
+        }
+      },
+      {
+        "rect": {
+          "x": 620,
+          "y": 374,
+          "width": 80,
+          "height": 27
+        },
+        "number": {
+          "x": 529,
+          "y": 361,
+          "value": 2
+        },
+        "connectorFrom": {
+          "x": 547,
+          "y": 364
+        }
+      }
+    ],
+    "avoid": [
+      {
+        "x": 551,
+        "y": 366,
+        "width": 69,
+        "height": 42
+      },
+      {
+        "x": 600,
+        "y": 315,
+        "width": 106,
+        "height": 50
+      },
+      {
+        "x": 554,
+        "y": 406,
+        "width": 151,
+        "height": 19
+      }
+    ]
+  },
+  "tutorial": {
+    "layout": "markers"
+  },
+  "canvas": {
+    "padding": 18,
+    "background": "sage"
+  },
+  "image": {
+    "frame": "none",
+    "radius": 0,
+    "shadow": "none"
+  },
+  "output": {
+    "path": "../outputs/11-markers.png"
+  }
+}

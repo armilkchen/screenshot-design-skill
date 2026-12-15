@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "mode": "beautify",
+  "source": "../inputs/mobile-plan.jpg",
+  "canvas": {
+    "ratio": "auto",
+    "padding": 10,
+    "background": "sage"
+  },
+  "image": {
+    "frame": "none",
+    "shadow": "none",
+    "radius": 0
+  },
+  "output": {
+    "path": "../outputs/06-mobile.png"
+  }
+}

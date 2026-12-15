@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "mode": "tutorial",
+  "source": "../inputs/layout.png",
+  "focus": {
+    "spotlight": true,
+    "targets": [
+      {
+        "rect": {
+          "x": 556,
+          "y": 64,
+          "width": 74,
+          "height": 102
+        },
+        "zoom": {
+          "x": 282,
+          "y": 123,
+          "scale": 2
+        },
+        "connectorFrom": {
+          "x": 438,
+          "y": 222
+        },
+        "number": {
+          "x": 531,
+          "y": 113,
+          "value": 1
+        }
+      }
+    ]
+  },
+  "tutorial": {
+    "layout": "zoom"
+  },
+  "canvas": {
+    "padding": 18,
+    "background": "sage"
+  },
+  "image": {
+    "frame": "none",
+    "radius": 0,
+    "shadow": "none"
+  },
+  "output": {
+    "path": "../outputs/12-detail.png"
+  }
+}

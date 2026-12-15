@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "mode": "beautify",
+  "source": "../inputs/story.jpg",
+  "canvas": {
+    "width": 1760,
+    "height": 1320,
+    "padding": 112,
+    "background": "#E5E9ED"
+  },
+  "image": {
+    "frame": "window",
+    "radius": 10,
+    "shadow": "lift"
+  },
+  "output": {
+    "path": "../outputs/05-ink.png"
+  }
+}

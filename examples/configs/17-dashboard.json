@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "canvas": {
+    "width": 1440,
+    "height": 1100,
+    "padding": 44,
+    "background": "#303540"
+  },
+  "image": {
+    "frame": "none",
+    "radius": 20,
+    "shadow": "lift"
+  },
+  "mode": "focus",
+  "source": "../inputs/dashboard.png",
+  "focus": {
+    "crop": {
+      "x": 90,
+      "y": 161,
+      "width": 2665,
+      "height": 1992
+    }
+  },
+  "output": {
+    "path": "../outputs/17-dashboard.png"
+  }
+}

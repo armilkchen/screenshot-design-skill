@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "mode": "focus",
+  "source": "../inputs/cta-1.png",
+  "sourceScale": 1,
+  "textHeight": 14,
+  "canvas": {
+    "background": "sage",
+    "padding": 16
+  },
+  "image": {
+    "frame": "none",
+    "shadow": "none",
+    "radius": 0
+  },
+  "focus": {
+    "crop": {
+      "x": 305,
+      "y": 230,
+      "width": 850,
+      "height": 139
+    },
+    "targets": [
+      {
+        "rect": {
+          "x": 328,
+          "y": 282,
+          "width": 186,
+          "height": 46
+        },
+        "zoom": {
+          "x": 722,
+          "y": 267,
+          "scale": 2,
+          "source": "../inputs/cta-4.element.png"
+        },
+        "connectorFrom": {
+          "x": 712,
+          "y": 310
+        }
+      }
+    ]
+  },
+  "output": {
+    "path": "../outputs/22-retina.png",
+    "scale": 2,
+    "displayWidth": 720,
+    "optimize": true
+  }
+}

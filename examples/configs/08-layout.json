@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "mode": "focus",
+  "source": "../inputs/layout.png",
+  "canvas": {
+    "padding": 20,
+    "background": "sage"
+  },
+  "image": {
+    "frame": "none",
+    "shadow": "none",
+    "radius": 0
+  },
+  "focus": {
+    "spotlight": true,
+    "targets": [
+      {
+        "rect": {
+          "x": 550,
+          "y": 38,
+          "width": 162,
+          "height": 375
+        }
+      }
+    ]
+  },
+  "output": {
+    "path": "../outputs/08-layout.png"
+  }
+}

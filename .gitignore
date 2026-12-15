@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Logs and debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local work and capture scratch
+work/
+tmp/
+*.capture.json
+.playwright/
+
+# Packaging and local review dumps
+*.zip
+screenshot-review-*/
+
+# Test / coverage artifacts
+coverage/
+.nyc_output/
+*.lcov
+
+# Optional local Playwright browsers cache marker
+.cache/

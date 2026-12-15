@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "mode": "beautify",
+  "source": "../inputs/host-button.png",
+  "canvas": {
+    "ratio": "4:3",
+    "padding": 7,
+    "background": "sage"
+  },
+  "image": {
+    "frame": "none",
+    "shadow": "none",
+    "radius": 0
+  },
+  "output": {
+    "path": "../outputs/19-codex.png"
+  }
+}

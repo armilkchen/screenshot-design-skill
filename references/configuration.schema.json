@@ -1,0 +1,614 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "mode",
+    "output"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "mode": {
+      "enum": [
+        "beautify",
+        "focus",
+        "tutorial"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "ratio": {
+          "enum": [
+            "auto",
+            "original",
+            "16:9",
+            "4:3",
+            "3:2",
+            "1:1",
+            "4:5",
+            "9:16"
+          ]
+        },
+        "padding": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "background": {
+          "anyOf": [
+            {
+              "enum": [
+                "neutral",
+                "warm",
+                "cool",
+                "sage",
+                "dark",
+                "gradient",
+                "transparent"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^#[a-fA-F0-9]{6}$"
+            }
+          ]
+        },
+        "align": {
+          "enum": [
+            "center",
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ]
+        }
+      },
+      "dependencies": {
+        "width": [
+          "height"
+        ],
+        "height": [
+          "width"
+        ]
+      },
+      "not": {
+        "required": [
+          "width",
+          "ratio"
+        ]
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "shadow": {
+          "enum": [
+            "none",
+            "soft",
+            "lift"
+          ]
+        },
+        "frame": {
+          "enum": [
+            "none",
+            "card",
+            "window",
+            "browser"
+          ]
+        },
+        "sharpen": {
+          "type": "boolean"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^.+\\.[pP][nN][gG]$"
+        },
+        "format": {
+          "const": "png"
+        },
+        "scale": {
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "displayWidth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "optimize": {
+          "type": "boolean"
+        }
+      }
+    },
+    "redactions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/definitions/rect"
+      }
+    },
+    "focus": {
+      "$ref": "#/definitions/focus"
+    },
+    "tutorial": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "layout"
+          ],
+          "properties": {
+            "layout": {
+              "enum": [
+                "markers",
+                "zoom"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "layout",
+            "steps"
+          ],
+          "properties": {
+            "layout": {
+              "const": "sidebar"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/caption"
+              },
+              "minItems": 1,
+              "maxItems": 6
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "layout",
+            "steps"
+          ],
+          "properties": {
+            "layout": {
+              "const": "steps"
+            },
+            "direction": {
+              "enum": [
+                "row",
+                "column"
+              ]
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/step"
+              },
+              "minItems": 2,
+              "maxItems": 6
+            }
+          }
+        }
+      ]
+    },
+    "sourceScale": {
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "textHeight": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 16384
+    }
+  },
+  "definitions": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rect"
+      ],
+      "properties": {
+        "rect": {
+          "$ref": "#/definitions/rect"
+        },
+        "number": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "value"
+          ],
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99
+            }
+          }
+        },
+        "arrowFrom": {
+          "$ref": "#/definitions/point"
+        },
+        "zoom": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "scale"
+          ],
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 1,
+              "maximum": 4
+            },
+            "source": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "connectorFrom": {
+          "$ref": "#/definitions/point"
+        }
+      },
+      "not": {
+        "required": [
+          "connectorFrom",
+          "arrowFrom"
+        ]
+      }
+    },
+    "caption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 48
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 180
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "caption"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "focus": {
+          "$ref": "#/definitions/focus"
+        },
+        "redactions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/definitions/rect"
+          }
+        },
+        "caption": {
+          "$ref": "#/definitions/caption"
+        },
+        "sourceScale": {
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "textHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 16384
+        }
+      }
+    },
+    "focus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "crop": {
+          "$ref": "#/definitions/rect"
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/definitions/target"
+          }
+        },
+        "spotlight": {
+          "type": "boolean"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "avoid": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/definitions/rect"
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "crop"
+          ]
+        },
+        {
+          "required": [
+            "targets"
+          ]
+        }
+      ],
+      "dependencies": {
+        "spotlight": [
+          "targets"
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "beautify"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "focus"
+              ]
+            },
+            {
+              "required": [
+                "tutorial"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "focus"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source",
+          "focus"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "tutorial"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "tutorial"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tutorial"
+        ],
+        "if": {
+          "properties": {
+            "tutorial": {
+              "properties": {
+                "layout": {
+                  "const": "steps"
+                }
+              },
+              "type": "object"
+            }
+          },
+          "type": "object"
+        },
+        "then": {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "source"
+                ]
+              },
+              {
+                "required": [
+                  "redactions"
+                ]
+              },
+              {
+                "required": [
+                  "focus"
+                ]
+              },
+              {
+                "required": [
+                  "sourceScale"
+                ]
+              },
+              {
+                "required": [
+                  "textHeight"
+                ]
+              }
+            ]
+          }
+        },
+        "else": {
+          "required": [
+            "source",
+            "focus"
+          ],
+          "properties": {
+            "focus": {
+              "type": "object",
+              "required": [
+                "targets"
+              ]
+            }
+          }
+        },
+        "type": "object"
+      }
+    }
+  ]
+}

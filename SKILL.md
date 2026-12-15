@@ -1,0 +1,13 @@
+---
+name: screenshot-design
+description: Design high-resolution PNGs from real screenshots for documentation, tutorials, blogs and social posts. Use for 高清截图、截图美化、调整比例、局部聚焦、裁剪、高亮、放大、箭头、编号、隐私遮挡、教程配图、图文步骤 and mixed landscape/portrait screenshot placement.
+---
+
+# Screenshot Design
+
+1. Identify destination, required state, aspect ratio and what readers must recognize or read. Preserve explicit choices. Choose beautify for presentation, focus for crops or single highlights, tutorial for ordered actions. All support opaque redaction. Each JSON exports one PNG.
+2. Apply the [quality checks](references/quality.md) and [design guide](references/design.md) even when HD is not requested. Open the supplied screenshot or use the host browser. Prefer a real 2× capture, 3–4× for small details. Use optional capture.mjs only for suitable fresh pages. Check privacy and UI state. Never redraw UI.
+3. For focus or privacy read [coordinate and redaction rules](references/focus.md). For instructions read [tutorial layouts](references/tutorial.md) and verify each action against the actual UI. Identify documentation screenshots as such when live interaction is unavailable. For multiple orientations read [page layout](references/placement.md). Reuse the same base JSON across a series. Prefer raw sources over already framed exports. Adapt the [examples](examples/review.md). Do not add unrequested copy.
+4. Save a new JSON file with a distinct PNG path. Resolve both paths relative to the JSON. See [configuration](README.md) and [schema](references/configuration.schema.json). From this skill directory run `npm ci` once if needed, then `node scripts/render.mjs "absolute/path/to/design.json"`. Correct invalid fields or geometry reported on stderr and retry. Do not generate a new renderer.
+5. Read resolution warnings and open the PNG at both intended viewing size and full size. If pixels are insufficient, recapture the same state at the required density when possible. If text is too small, recompose. Recheck the result and stop when legible or when the source limits further improvement. Never claim visual approval without opening the output.
+6. Deliver the PNG and its reusable JSON locally, dimensions and any remaining readability limits. If a required detail is unreadable, flag the draft and identify what capture is needed. For public sharing keep the private original and config paths out of the published assets.

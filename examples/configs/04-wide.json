@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "mode": "beautify",
+  "source": "../inputs/story.jpg",
+  "canvas": {
+    "padding": 46,
+    "ratio": "16:9",
+    "background": "dark"
+  },
+  "image": {
+    "frame": "none",
+    "radius": 12,
+    "shadow": "soft"
+  },
+  "output": {
+    "path": "../outputs/04-wide.png"
+  }
+}
