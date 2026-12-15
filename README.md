@@ -1,11 +1,10 @@
 <h1 align="center">Screenshot Design</h1>
 
-<p align="center">
-  让 Codex、Claude Code 或 Cursor 把真实截图做成教程、博客和社交配图。
-</p>
+<p align="center">给 Codex、Claude Code 和 Cursor 的截图设计 Skill<br>
+用真实界面做产品配图、功能特写和分步教程。</p>
 
 <p align="center">
-  <a href="#安装">安装</a> · <a href="#用法">用法</a> · <a href="#示例">示例</a> · <a href="#高清截图">高清截图</a> · <a href="#本地渲染">本地渲染</a>
+  <a href="#安装">一条命令安装</a> · <a href="#用法">用法</a> · <a href="#高清截图">清晰度对比</a> · <a href="#背景画廊">背景画廊</a> · <a href="#局部聚焦">聚焦</a> · <a href="#教程排版">教程</a>
 </p>
 
 > 帮我把这张手机截图做成一张教程图。标出在哪里续写、怎么选分格数、点哪里发送。把说明放在右边，别挡住按钮。
@@ -16,9 +15,25 @@
   <a href="examples/inputs/mobile-plan.jpg">原图</a> · <a href="examples/configs/13-sidebar.json">设计配置</a> · <a href="examples/outputs/13-sidebar.png">完整 PNG</a>
 </p>
 
-你告诉 Agent 这张图给谁看、想突出哪里。它会查看截图，选择裁剪范围和标注位置，调用本地脚本生成 PNG，再打开成品检查。**界面里的文字、图标和数据都来自截图**，渲染过程不调用生图模型。
+## 为什么做这个 Skill
 
-每张成品都配一份 JSON。产品改版后，换上新截图，核对按钮位置，就能沿用原来的配色、留白和排版。
+我给 StoryState 写帮助文档时，经常遇到一个小麻烦。让 Agent 打开编辑器、截张图很容易。可我只想讲右边的一个按钮，读者打开文档，看到的却是一整屏工具栏、画布和面板。
+
+于是我还得打开修图工具，裁掉多余的部分，把按钮放大，给箭头找个不挡字的位置。等产品改版，换张截图，又得照着旧图做一遍。
+
+我想把这些事留在刚才的对话里。比如上面那张图，我只需要说清楚读者要学会哪三个操作。Agent 负责找位置、排版、检查成品，本地脚本负责把原图和标注合成 PNG。**按钮上的字、图标和数据都来自真实截图**，不用生图模型重画界面。
+
+## 能做什么
+
+| 你遇到的问题 | 可以让 Agent 做什么 |
+| --- | --- |
+| 按钮一放大，字就糊了 | [高清重截](#高清截图) · 用 2× 全景保留上下文，单独截取 4× 按钮做特写 |
+| 几张产品图放一起，底色各不相同 | [换背景](#背景画廊) · 选用 7 种预设，或给出品牌色值 |
+| 同一张图要放博客，也要发到 X | [调整比例](#构图与外框) · 改留白和外框，保留界面比例 |
+| 读者找不到该点哪儿 | [局部聚焦](#局部聚焦) · 压暗周围区域，用箭头指向放大的细节 |
+| 手机竖图和桌面横图很难排在一起 | [教程排版](#教程排版) · 按步骤取景，加编号和说明，横排或竖排 |
+| 截图里有项目名或私人消息 | [实色遮挡](#隐私遮挡) · 先盖住指定区域，再裁剪、放大 |
+| 改版后要更新整套配图 | [复用 JSON](#本地渲染) · 换上新截图，核对坐标，沿用原来的配色和排版 |
 
 ## 安装
 
@@ -80,49 +95,122 @@ $screenshot-design 把 input.png 做成 4:3 的博客配图。保留整个界面
 
 想改上一张图，可以接着说「沿用刚才的 JSON，背景改成暖白，去掉阴影，另存一份」。建议把原图、配置和成品放在同一个项目里，便于下次重做。
 
-## 示例
-
-### 产品配图 · Beautify
-
-保留完整界面，让背景呼应产品的主色。下面这张图采用 3:2 画布，截图本身没有被拉伸。
-
-[![StoryState 编辑器全景，灰绿背景与界面主色呼应](examples/outputs/02-sage.png)](examples/configs/02-sage.json)
-
-同一张[原始截图](examples/inputs/story.jpg)还可以做成 [暖白窄边](examples/outputs/01-paper.png) · [浏览器外框](examples/outputs/03-browser.png) · [16:9 深色横版](examples/outputs/04-wide.png) · [4:3 冷灰窗口](examples/outputs/05-ink.png)。
-
-### 指出位置 · Focus
-
-如果读者要找「在哪里设置布局」，就保留整个编辑器。只想对照六个选项，可以[单独裁出右栏](examples/outputs/07-sidebar.png)。
-
-[![保留编辑器上下文，右侧布局面板保持明亮](examples/outputs/08-layout.png)](examples/configs/08-layout.json)
-
-公开分享前，可以用[实色遮挡](examples/outputs/10-private.png)隐藏指定区域。遮挡会先于裁剪和放大生效。**请核对所有敏感信息出现的位置**，特别是头像、通知和重复出现的账号。发布时只分享检查过的成品，原图和配置留在本地。
-
-### 操作步骤 · Tutorial
-
-同一个页面上的操作，可以像开头那样在右侧写说明，也可以[只加编号](examples/outputs/11-markers.png)。跨页面的操作可以每步用一张图。下面是同一组素材的宽屏版，手机阅读可用[竖排版](examples/outputs/14-steps.png)。
-
-[![三张局部截图横向排列，分别展示输入情节、核对角色、下载页面](examples/outputs/15-row.png)](examples/configs/15-row.json)
-
-[查看全部案例、可复用配置和设计取舍](examples/review.md) · [横竖图混排指南](references/placement.md)
-
 ## 高清截图
 
-下面两张图的输出尺寸相同。注意右侧放大按钮里的「漫画生成器」几个字。
+> 右边放大的按钮有点糊。帮我回到原页面重新截，图的大小和排版都别动。
 
-**从 1× 截图里裁出按钮，再放大**
+两张成品都是 1764 × 342。看右边「漫画生成器」几个字的笔画，点图可以看原尺寸。
 
-[![单倍截图放大后，按钮中文字的边缘发虚](examples/outputs/21-low.png)](examples/configs/21-low.json)
+**普通放大** · [从 1× 截图裁出按钮](examples/configs/21-low.json)
 
-**用 2× 截图展示页面，单独以 4× 截取按钮**
+![单倍截图放大后，按钮中文字的边缘发虚](examples/outputs/21-low.png)
 
-[![相同构图中使用高清元素截图，中文笔画更清晰](examples/outputs/23-hires.png)](examples/configs/23-hires.json)
+**高清重截** · [2× 页面搭配 4× 按钮](examples/configs/23-hires.json)
 
-这个按钮在页面上占 186 × 46 CSS 像素。4× 截图拿到了 744 × 184 个真实像素。拿到的原图如果已经模糊，提高导出倍率也补不回缺失的细节。
+![同一位置换用高清元素截图，中文笔画更清晰](examples/outputs/23-hires.png)
 
-如果文字清楚却太小，试试[缩小取景范围](examples/outputs/24-compact.png)。在 720 像素宽的文档里，原按钮的预计字号从 11.4 像素提高到了 14.1 像素。
+这个按钮在网页上只有 186 × 46 CSS 像素。回到页面以 4× 截取它，就能拿到 744 × 184 个真实像素，正好填满右边的放大区域。
 
-需要重新截图时，可使用 Agent 当前的浏览器。项目也提供[可选的 Playwright 截图脚本](references/quality.md)，适合能直接打开的页面。已登录的界面请在原会话里截图。
+**只有一张模糊的原图怎么办？** 已经丢失的笔画无法靠放大恢复。如果字清楚但太小，可以少放一点周围的内容。下面这版去掉了上方说明，在 720 像素宽的文档中，左侧按钮的预计字号从 11.4 像素提高到了 14.1 像素。
+
+[![收紧取景范围，给按钮留出更多空间](examples/outputs/24-compact.png)](examples/configs/24-compact.json)
+
+需要重截时，可以用 Agent 当前的浏览器，或使用[可选的 Playwright 截图脚本](references/quality.md)。已登录的页面请在原会话里截图。
+
+## 背景画廊
+
+> 用同一张图试几种底色。保留产品原来的颜色，不加标题。
+
+这组图只换了截图外面的背景。暖米白接近漫画里的纸色，鼠尾草绿呼应编辑器的按钮。要嵌进自己的网页，可以选透明底，让页面底色透出来。
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="examples/outputs/25-neutral.png" alt="中性灰 · neutral"><br><a href="examples/configs/25-neutral.json">中性灰 · neutral</a></td>
+    <td width="50%" align="center"><img src="examples/outputs/26-warm.png" alt="暖米白 · warm"><br><a href="examples/configs/26-warm.json">暖米白 · warm</a></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="examples/outputs/27-cool.png" alt="浅雾蓝 · cool"><br><a href="examples/configs/27-cool.json">浅雾蓝 · cool</a></td>
+    <td width="50%" align="center"><img src="examples/outputs/28-sage.png" alt="鼠尾草绿 · sage"><br><a href="examples/configs/28-sage.json">鼠尾草绿 · sage</a></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="examples/outputs/29-dark.png" alt="深墨绿 · dark"><br><a href="examples/configs/29-dark.json">深墨绿 · dark</a></td>
+    <td width="50%" align="center"><img src="examples/outputs/30-gradient.png" alt="柔和渐变 · gradient"><br><a href="examples/configs/30-gradient.json">柔和渐变 · gradient</a></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="examples/outputs/31-transparent.png" alt="透明底 · transparent"><br><a href="examples/configs/31-transparent.json">透明底 · transparent</a></td>
+    <td width="50%" align="center"><img src="examples/outputs/32-lilac.png" alt="自定义浅紫 · #DCCFEE"><br><a href="examples/configs/32-lilac.json">自定义浅紫 · #DCCFEE</a></td>
+  </tr>
+</table>
+
+[查看原始截图](examples/inputs/story.jpg) · [查看大图版的鼠尾草绿效果](examples/outputs/02-sage.png) · 点击上方色名查看对应 JSON。
+
+## 构图与外框
+
+同一张编辑器截图，放在博客里可以加一条浏览器顶栏，发到 X 可以换成深色宽幅。横版多出的空间留在两侧，漫画和界面都保持原比例。
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="examples/outputs/03-browser.png" alt="4:3 · 浏览器外框"><br><a href="examples/configs/03-browser.json">4:3 · 浏览器外框</a></td>
+    <td width="50%" align="center"><img src="examples/outputs/04-wide.png" alt="16:9 · 深色横版"><br><a href="examples/configs/04-wide.json">16:9 · 深色横版</a></td>
+  </tr>
+</table>
+
+还有[暖白窄边](examples/outputs/01-paper.png)、[简洁窗口](examples/outputs/05-ink.png)和[手机竖图](examples/outputs/06-mobile.png)可选。
+
+<details>
+<summary>看看深色界面怎么处理</summary>
+
+这张 [shadcn/ui 仪表盘原图](examples/inputs/dashboard.png)裁掉了站点导航，保留指标、图表和悬浮提示。外圈用比面板稍亮的灰色，方便在深色页面上分辨边界。
+
+[![深色仪表盘保留图表与悬浮提示](examples/outputs/17-dashboard.png)](examples/configs/17-dashboard.json)
+
+</details>
+
+## 局部聚焦
+
+同一张[编辑器原图](examples/inputs/layout.png)，读者问的问题不同，取景也跟着变。
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="examples/outputs/08-layout.png" alt="布局面板在哪里？"><br><a href="examples/configs/08-layout.json">布局面板在哪里？</a></td>
+    <td width="50%" align="center"><img src="examples/outputs/09-zoom.png" alt="哪一个是单格？"><br><a href="examples/configs/09-zoom.json">哪一个是单格？</a></td>
+  </tr>
+</table>
+
+左图保留整个编辑器，只让右栏亮起来。右图借用空白画布放大 **One panel**，箭头指回它在菜单里的位置。如果读者只想比较六种布局，[单独截出右栏](examples/outputs/07-sidebar.png)就够了。
+
+## 教程排版
+
+> 把手机上的输入框和电脑上的下载按钮排到一张图里，按操作顺序讲。
+
+宽屏文档里，可以从每张截图里取出要讲的部分，沿着同一条顶边横排。这样手机截图不会把整张图撑得很高。
+
+[![输入情节、核对角色、下载页面三个操作横排](examples/outputs/15-row.png)](examples/configs/15-row.json)
+
+手机上阅读时，把步骤改成竖排，给每一步留出整行宽度。左边沿用上面的三个操作，右边展示怎样从同一张编辑器截图里取出三个细节。
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="examples/outputs/14-steps.png" alt="跨页面 · 从输入到下载"><br><a href="examples/configs/14-steps.json">跨页面 · 从输入到下载</a></td>
+    <td width="50%" align="center"><img width="77%" src="examples/outputs/16-garden.png" alt="同一页面 · 选择漫画布局"><br><a href="examples/configs/16-garden.json">同一页面 · 选择漫画布局</a></td>
+  </tr>
+</table>
+
+只需要告诉读者先点哪里、再点哪里时，可以[直接在原图上编号](examples/outputs/11-markers.png)。需要解释每一步时，可以用[开头的右栏说明](examples/configs/13-sidebar.json)。
+
+[横竖图混排指南](references/placement.md) · [教程布局配置](references/tutorial.md)
+
+## 隐私遮挡
+
+> 保留输入框和发送按钮，把项目名和我写的内容盖住。
+
+<p align="center">
+  <img src="examples/outputs/10-private.png" width="540" alt="项目名和输入内容用实色遮挡，流程与发送按钮仍然可见">
+</p>
+
+[这份配置](examples/configs/10-private.json)用两块实色盖住示例数据。遮挡在裁剪和放大之前完成。**只有指定区域会被遮挡**，公开前请检查头像、通知和重复出现的账号。只分享检查过的 PNG，把含有敏感信息的原图和配置留在本地。
+
+[查看全部案例、原图和设计取舍](examples/review.md)
 
 ## 本地渲染
 

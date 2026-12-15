@@ -67,3 +67,18 @@
 | [22 只换元素](configs/22-retina.json) | [4× 元素](outputs/22-retina.png) | 右侧笔画清楚，上方说明仍模糊。 |
 | [23 同时提高主图和元素采样](configs/23-hires.json) | [2× 主图与 4× 元素](outputs/23-hires.png) | 同尺寸下两处都清晰。720 px 宽时原按钮预计 11.4 px，放大处 22.9 px。 |
 | [24 只讲按钮](configs/24-compact.json) | [紧凑版本](outputs/24-compact.png) | 放弃上方说明后，在 720 px 下约 14.1 和 28.2 px。需要说明时用 23。 |
+
+## README 背景画廊
+
+用同一张 [StoryState 编辑器原图](inputs/story.jpg)比较七种预设和一种自定义色。八张图都是 540 × 360，截图区域都是 402 × 268，圆角和阴影保持一致。缩略图用于挑选底色，阅读界面文字请看 [02 大图](outputs/02-sage.png)。透明底的观感随页面底色变化。
+
+| 背景与配置 | PNG |
+| --- | --- |
+| [中性灰](configs/25-neutral.json) | [25-neutral](outputs/25-neutral.png) |
+| [暖米白](configs/26-warm.json) | [26-warm](outputs/26-warm.png) |
+| [浅雾蓝](configs/27-cool.json) | [27-cool](outputs/27-cool.png) |
+| [鼠尾草绿](configs/28-sage.json) | [28-sage](outputs/28-sage.png) |
+| [深墨绿](configs/29-dark.json) | [29-dark](outputs/29-dark.png) |
+| [柔和渐变](configs/30-gradient.json) | [30-gradient](outputs/30-gradient.png) |
+| [透明底](configs/31-transparent.json) | [31-transparent](outputs/31-transparent.png) |
+| [自定义浅紫](configs/32-lilac.json) | [32-lilac](outputs/32-lilac.png) |

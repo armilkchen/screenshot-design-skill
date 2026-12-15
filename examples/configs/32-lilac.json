@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "mode": "beautify",
+  "source": "../inputs/story.jpg",
+  "canvas": {
+    "width": 540,
+    "height": 360,
+    "padding": 46,
+    "background": "#DCCFEE"
+  },
+  "image": {
+    "frame": "card",
+    "radius": 7,
+    "shadow": "soft"
+  },
+  "output": {
+    "path": "../outputs/32-lilac.png"
+  }
+}
