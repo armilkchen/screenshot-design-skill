@@ -53,18 +53,38 @@ test('invalid bounds and collisions fail before export',async()=>{
   await assert.rejects(prepare(source(),size,{},[{...rect,x:295}]),/redactions/)
 })
 
+function rgb(buf,width,x,y) {
+  const i = (y*width+x)*3
+  return [...buf.subarray(i,i+3)]
+}
+
 test('all focus examples match their saved UI regions',async()=>{
   for (const id of ['07-sidebar','08-layout','09-zoom','10-private','33-mosaic']) {
     const c = await load('examples/configs/'+id+'.json')
     const input = sharp(c.source)
-    const view = await prepare(input.autoOrient(),(await input.metadata()).autoOrient,c.focus,c.redactions)
+    const size = (await input.metadata()).autoOrient
+    const view = await prepare(input.autoOrient(),size,c.focus,c.redactions)
     const {data,info} = await view.removeAlpha().raw().toBuffer({resolveWithObject:true})
     const {padding:p} = c.canvas
     const saved = await sharp(c.output).extract({left:p,top:p,width:info.width,height:info.height}).removeAlpha().raw().toBuffer()
-    // The numbered zoom uses platform fonts. Its unannotated margin stays comparable.
-    if (process.env.SD_PORTABLE && id==='09-zoom') {
-      assert.deepEqual(data.subarray(0,info.width*3),saved.subarray(0,info.width*3))
-      assert.equal(data.length,saved.length)
+    assert.equal(data.length,saved.length,id)
+    // Cross-platform CI keeps geometry and privacy checks. Exact pixels stay local:
+    // SVG opacity overlays and fonts can differ across Sharp/libvips builds.
+    if (process.env.SD_PORTABLE && c.focus?.spotlight) {
+      const crop = c.focus.crop ?? {x:0,y:0,width:size.width,height:size.height}
+      assert.deepEqual([info.width,info.height],[crop.width,crop.height],id)
+      const source = await sharp(c.source).autoOrient()
+        .extract({left:crop.x,top:crop.y,width:info.width,height:info.height})
+        .removeAlpha().raw().toBuffer()
+      for (const {rect} of c.focus.targets) {
+        const x = rect.x-crop.x+Math.min(12,Math.floor(rect.width/2))
+        const y = rect.y-crop.y+Math.min(12,Math.floor(rect.height/2))
+        assert.deepEqual(rgb(data,info.width,x,y),rgb(source,info.width,x,y),id+' hole')
+      }
+      const dimmed = rgb(data,info.width,8,8)
+      const original = rgb(source,info.width,8,8)
+      assert.ok(dimmed.some((channel,i)=>channel<original[i]),id+' dim')
+      if (id==='09-zoom') assert.deepEqual(data.subarray(0,info.width*3),saved.subarray(0,info.width*3))
     } else assert.ok(data.equals(saved),id)
   }
 })
