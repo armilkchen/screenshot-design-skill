@@ -58,6 +58,11 @@ function rgb(buf,width,x,y) {
   return [...buf.subarray(i,i+3)]
 }
 
+function inside(rect,x,y,pad=0) {
+  return x>=rect.x+pad && y>=rect.y+pad &&
+    x<rect.x+rect.width-pad && y<rect.y+rect.height-pad
+}
+
 test('all focus examples match their saved UI regions',async()=>{
   for (const id of ['07-sidebar','08-layout','09-zoom','10-private','33-mosaic']) {
     const c = await load('examples/configs/'+id+'.json')
@@ -68,14 +73,30 @@ test('all focus examples match their saved UI regions',async()=>{
     const {padding:p} = c.canvas
     const saved = await sharp(c.output).extract({left:p,top:p,width:info.width,height:info.height}).removeAlpha().raw().toBuffer()
     assert.equal(data.length,saved.length,id)
-    // Cross-platform CI keeps geometry and privacy checks. Exact pixels stay local:
-    // SVG opacity overlays and fonts can differ across Sharp/libvips builds.
-    if (process.env.SD_PORTABLE && c.focus?.spotlight) {
-      const crop = c.focus.crop ?? {x:0,y:0,width:size.width,height:size.height}
-      assert.deepEqual([info.width,info.height],[crop.width,crop.height],id)
-      const source = await sharp(c.source).autoOrient()
-        .extract({left:crop.x,top:crop.y,width:info.width,height:info.height})
-        .removeAlpha().raw().toBuffer()
+    const crop = c.focus.crop ?? {x:0,y:0,width:size.width,height:size.height}
+    assert.deepEqual([info.width,info.height],[crop.width,crop.height],id)
+    // Cross-platform CI checks geometry and privacy. Exact SVG/font pixels stay local.
+    if (!process.env.SD_PORTABLE) {
+      assert.ok(data.equals(saved),id)
+      continue
+    }
+    const annotated = Boolean(c.focus?.spotlight || c.focus?.targets?.length || c.redactions?.length)
+    if (!annotated) {
+      assert.ok(data.equals(saved),id)
+      continue
+    }
+    const source = await sharp(c.source).autoOrient()
+      .extract({left:crop.x,top:crop.y,width:info.width,height:info.height})
+      .removeAlpha().raw().toBuffer()
+    for (const r of c.redactions??[]) {
+      const style = r.style==='mosaic' ? 'mosaic' : 'solid'
+      const x = r.x-crop.x+Math.min(4,Math.floor(r.width/2))
+      const y = r.y-crop.y+Math.min(4,Math.floor(r.height/2))
+      const sample = rgb(data,info.width,x,y)
+      if (style==='solid') assert.deepEqual(sample,[24,35,37],id+' solid')
+      else assert.ok(sample.some((channel,i)=>channel!==rgb(source,info.width,x,y)[i]),id+' mosaic')
+    }
+    if (c.focus?.spotlight) {
       for (const {rect} of c.focus.targets) {
         const x = rect.x-crop.x+Math.min(12,Math.floor(rect.width/2))
         const y = rect.y-crop.y+Math.min(12,Math.floor(rect.height/2))
@@ -84,7 +105,13 @@ test('all focus examples match their saved UI regions',async()=>{
       const dimmed = rgb(data,info.width,8,8)
       const original = rgb(source,info.width,8,8)
       assert.ok(dimmed.some((channel,i)=>channel<original[i]),id+' dim')
-      if (id==='09-zoom') assert.deepEqual(data.subarray(0,info.width*3),saved.subarray(0,info.width*3))
-    } else assert.ok(data.equals(saved),id)
+    } else {
+      // Away from strokes and masks, the cropped UI should still match the source.
+      const x = Math.min(24,info.width-1), y = Math.min(24,info.height-1)
+      const blocked = [...(c.focus.targets??[]).map(t=>t.rect),...(c.redactions??[])]
+        .some(r=>inside({x:r.x-crop.x,y:r.y-crop.y,width:r.width,height:r.height},x,y,0))
+      if (!blocked) assert.deepEqual(rgb(data,info.width,x,y),rgb(source,info.width,x,y),id+' ui')
+    }
+    if (id==='09-zoom') assert.deepEqual(data.subarray(0,info.width*3),saved.subarray(0,info.width*3))
   }
 })
