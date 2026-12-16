@@ -27,7 +27,7 @@ npx --yes github:armilkchen/screenshot-design-skill --agents=cursor
 npx --yes github:armilkchen/screenshot-design-skill --agents=codex --project
 ```
 
-**Windows CLI trials** · Codex completed six tasks. Claude Code completed the 4:3 task with the Skill. Cursor installed successfully but timed out before producing a PNG. [Results and limits](evaluation/README.md)
+**Windows CLI trials** · Codex completed six tasks. Claude Code and Cursor each produced a 4:3 PNG and reusable JSON. Cursor needed a longer retry with project-specific permissions. [Results and limits](evaluation/README.md)
 
 <details>
 <summary>Single host, multiple hosts, updates and manual install</summary>
@@ -196,4 +196,4 @@ Run `npm test` for functional checks and `npm run review` for pixel comparisons 
 
 ## License
 
-[MIT](LICENSE) covers the code and documentation. StoryState UI, artwork and [shadcn/ui dashboard](https://ui.shadcn.com/examples/dashboard) screenshots are demonstration material. Their rights remain with their respective owners.
+[MIT](LICENSE) covers the code and documentation. The StoryState and [shadcn/ui dashboard](https://ui.shadcn.com/examples/dashboard) screenshots illustrate the workflow. See [screenshot sources and third-party notices](examples/ASSETS.md) before reusing the images.

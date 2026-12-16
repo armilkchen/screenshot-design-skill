@@ -1,8 +1,16 @@
-# Agent evaluation · 2026-12-15
+# Agent evaluation · 2026-12-15 to 2026-12-16
 
 Windows, Node.js 22.20.0, Screenshot Design 0.2.0 development snapshots. These are individual trials, not performance benchmarks. [Renderer regression](../scripts/review.mjs) answers a different question.
 
 ## Test setup
+
+### Cursor compatibility retry · 2026-12-16
+
+Cursor Agent 2026.12.14-b001b4d on Windows, Grok 4.7 256K High Fast, Skill 0.2.0 from commit 27aa395. A fresh project installation produced [result.png](results/cursor-02-on.png) and [design.json](results/cursor-02-on.json) in 400.866 seconds. Exit code 0. The 720 × 450 [input](../examples/inputs/layout.png) sits at (0, 45) on a 720 × 540 canvas. Both strips match the edge color. The original UI region was pixel-identical and replaying the archived JSON produced a byte-identical PNG.
+
+This was an assisted compatibility check outside the timed trials below. It used the PowerShell launcher in print mode, a longer time allowance and a temporary project permission list for reads, writing design.json and running Node. Case 02 included explicit file tool instructions and the renderer command. The agent opened previous Codex and Claude configurations before rendering and read the output image afterward. Some event lines were lost to a log-write conflict. The result establishes CLI compatibility for this workflow only. No independent design score or desktop discovery claim.
+
+### Original trials · 2026-12-15
 
 | CLI | Model reported by the CLI | Outcome |
 | --- | --- | --- |

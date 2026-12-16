@@ -27,7 +27,7 @@ npx --yes github:armilkchen/screenshot-design-skill --agents=cursor
 npx --yes github:armilkchen/screenshot-design-skill --agents=codex --project
 ```
 
-**Windows 命令行实测** · Codex 完成六个场景，Claude Code 使用 Skill 完成 4:3 任务。Cursor 安装成功，实际任务超时，未生成图片。[结果与限制](evaluation/README.md)
+**Windows 命令行实测** · Codex 完成六个场景。Claude Code 和 Cursor 均生成了 4:3 成品与可复用 JSON。Cursor 在临时项目中配置权限、延长时限后通过。[结果与限制](evaluation/README.md)
 
 <details>
 <summary>指定宿主、多工具安装、更新和手动安装</summary>
@@ -196,4 +196,4 @@ node scripts/render.mjs examples/configs/02-sage.json
 
 ## 许可
 
-代码和文档采用 [MIT 许可](LICENSE)。示例中的 StoryState 界面、漫画和 [shadcn/ui 仪表盘](https://ui.shadcn.com/examples/dashboard) 用于演示和测试。项目的 MIT 许可不包含这些素材的再分发授权。
+代码和文档采用 [MIT 许可](LICENSE)。StoryState 界面、漫画和 [shadcn/ui 仪表盘](https://ui.shadcn.com/examples/dashboard) 用于演示。复用图片前请查看[截图来源和第三方许可](examples/ASSETS.md)。

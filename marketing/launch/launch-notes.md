@@ -15,7 +15,7 @@ Attach a screenshot and describe the reader's task. The agent picks a crop and c
 | [03](03-focus.png) | Find Copy JSON and read it at double size. 1816 × 1056. | [36](../../examples/configs/36-copy.json) uses a 2× overview and a real 4× button capture of the [local fixture](../../evaluation/capture.html). |
 | [04](04-tutorial.png) | Write, choose a panel count, send. 1580 × 690. | [34](../../examples/configs/34-guide.json). Captions are rendered at 2×. The source phone JPEG has limited resolution. |
 
-The three individual images are direct copies of the renderer's outputs. The first sheet is a publishing layout, not a fourth Skill mode. For a Chinese post use [13](../../examples/outputs/13-sidebar.png). Attach PNGs only. Check artwork rights for StoryState before promotion. The formatter example uses project-authored material.
+The three individual images are direct copies of the renderer's outputs. The first sheet is a publishing layout. For a Chinese post use [13](../../examples/outputs/13-sidebar.png). Attach PNGs only. These four images use StoryState demo screens and the project's own formatter fixture. See [asset sources](../../examples/ASSETS.md).
 
 ## Try it after the main branch update
 
@@ -23,7 +23,7 @@ The three individual images are direct copies of the renderer's outputs. The fir
 npx --yes github:armilkchen/screenshot-design-skill --agents=codex
 ```
 
-Requires Git, npm and Node.js 22.12+. Start a fresh session, attach an image and ask “Highlight the settings panel and keep the rest of the screen visible.” On Windows, Codex CLI delivered six examples and Claude Code completed the 4:3 case with the Skill. Cursor installed but its task timed out. See [measured compatibility](../../evaluation/README.md).
+Requires Git, npm and Node.js 22.12+. Start a fresh session, attach an image and ask “Highlight the settings panel and keep the rest of the screen visible.” On Windows, Codex CLI delivered six examples. Claude Code and Cursor Agent produced 4:3 images with the Skill. Cursor needed a longer retry with project-specific permissions. See [measured compatibility](../../evaluation/README.md).
 
 Real detail needs enough source pixels. A blurry image may need recapture. Always check the finished PNG and use solid masks for private text. Screenshots from other sites are subject to their owners' permissions.
 

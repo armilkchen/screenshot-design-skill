@@ -15,7 +15,7 @@ The old install is backed up after dependencies pass their load check. Restart t
 ## Maintainer checklist
 
 - Review [host evaluation](evaluation/README.md), [tests](.github/workflows/ci.yml), [asset sources](examples/review.md) and [launch copy](marketing/launch/launch-notes.md).
-- Confirm permission to redistribute the screenshots and illustrations. Check CI on all three operating systems before advertising cross-platform verification.
+- Keep the [screenshot credits](examples/ASSETS.md) with the examples and check any third-party illustration restrictions. Check CI on all three operating systems before advertising cross-platform verification.
 - Verify the final commit on GitHub. Publish the tag and release only with the maintainer's approval.
 - **Pending tag, not a live install command.** After creating and verifying the `v0.2.0` tag, smoke-test the pinned command below before publishing it.
 

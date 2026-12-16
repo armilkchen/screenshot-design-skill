@@ -43,4 +43,4 @@ Reviewed each saved PNG in a contact sheet at up to 390 × 265 per tile, alongsi
 | [35-layout](outputs/35-layout.png) · [JSON](configs/35-layout.json) | Excellent | Readable menu choice from the larger documentation capture. Display at 2 source pixels per layout pixel. |
 | [36-copy](outputs/36-copy.png) · [JSON](configs/36-copy.json) | Excellent | Local dark developer tool. A 4× capture sits in an empty area without covering code. |
 
-No obvious live credentials were visible in this review. The demonstration project name, test account and illustration remain visible in some originals. The masked examples are demonstrations using non-secret inputs. Confirm publication rights for the UI and artwork before promotion. No storefront or third-party mobile app was added without permission. The mobile examples are mobile web views.
+No obvious live credentials were visible in this review. The demonstration project name, test account and illustration remain visible in some originals. The masked examples use non-secret inputs. The mobile examples are mobile web views. See [screenshot sources and third-party notices](ASSETS.md).
