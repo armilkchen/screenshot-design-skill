@@ -1,9 +1,11 @@
 ---
 name: screenshot-design
-description: Design high-resolution PNGs from real screenshots for documentation, tutorials, blogs and social posts. Use for 高清截图、截图美化、调整比例、局部聚焦、裁剪、高亮、放大、箭头、编号、隐私遮挡、教程配图、图文步骤 and mixed landscape/portrait screenshot placement.
+description: Design high-resolution PNGs from real screenshots for documentation, tutorials, blogs and social posts. Capture full pages and scroll areas or split tall screenshots. Use for 长截图、整页截图、滚动截图、长图分段、高清截图、截图美化、调整比例、局部聚焦、裁剪、高亮、放大、箭头、编号、隐私遮挡、教程配图、图文步骤 and mixed landscape/portrait screenshot placement.
 ---
 
 # Screenshot Design
+
+For a long page, a scrolling panel or a tall source image, read [long capture](references/long-capture.md) first. Choose the entire page for archives, the actual scroll container for a list, or section PNGs for reading. Keep the original. Check every seam, heading, first and last item and all sensitive areas before delivery. Use the host browser for private sessions.
 
 1. Identify destination, required state, aspect ratio and what readers must recognize or read. Preserve explicit choices. Choose beautify for presentation, focus for crops or single highlights, tutorial for ordered actions. Use solid redaction for sensitive data in all modes. Reserve mosaic (马赛克) for non-sensitive distractions. Each JSON exports one PNG.
 2. Apply the [quality checks](references/quality.md) and [design guide](references/design.md) even when HD is not requested. Open the supplied screenshot or use the host browser. Prefer a real 2× capture, 3–4× for small details. Use optional capture.mjs only for suitable fresh pages. Check privacy and UI state. Never redraw UI.

@@ -87,6 +87,27 @@ npx --yes github:armilkchen/screenshot-design-skill --agents=codex --project
 
 [![输入、选择分格数和发送](examples/outputs/13-sidebar.png)](examples/configs/13-sidebar.json)
 
+## 长截图与分段
+
+> 把整篇指南截下来，再单独截一张完整的配色列表。指南按章节分成三张，方便发帖。
+
+这份[示例指南](evaluation/long.html)有两层滚动。左边是完整页面，列表只露出三行。右边单独滚动列表，截到了全部 12 种颜色，表头只保留一次。
+
+<table><tr>
+<td width="33%" valign="top"><a href="examples/long/guide.png"><img src="examples/long/guide.png" alt="整页截图，保留顶部导航"></a></td>
+<td width="67%" valign="top"><img src="examples/long/palette.png" alt="从中性灰到玫瑰色的完整滚动列表"></td>
+</tr></table>
+
+在仓库安装依赖后，可以直接用这份[截图记录](examples/long/guide.capture.json)离线试跑。每次指定一个新的输出目录。
+
+```sh
+node scripts/segment.mjs examples/long/guide.capture.json work/guide-parts 1100
+```
+
+[第 1 张](examples/long/parts/part-01.png) · [第 2 张](examples/long/parts/part-02.png) · [第 3 张](examples/long/parts/part-03.png) · [截图命令与限制](references/long-capture.md)
+
+也可以传入已有的 PNG、JPEG 或 WebP，每段都会生成可编辑的 JSON 裁剪配置。重新截图时可使用 Playwright。无限滚动、动态内容和虚拟列表需要人工复核。
+
 ## 高清截图
 
 看右侧按钮的笔画。两张成品都是 1764 × 342。第一张放大 186 × 46 的裁剪区域，第二张搭配 2× 页面和同一按钮的 4× 截图，拿到 744 × 184 个真实像素。

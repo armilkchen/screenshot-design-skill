@@ -28,3 +28,11 @@ jobs:
           SD_PORTABLE: '1'
       - name: Smoke test the CLI
         run: node scripts/render.mjs examples/configs/02-sage.json examples/configs/36-copy.json
+      - name: Check scrolling in Chromium
+        if: runner.os == 'Linux'
+        env:
+          SD_BROWSER: '1'
+        run: |
+          npm install --no-save --package-lock=false playwright@1.61.0
+          npx playwright install --with-deps chromium
+          node --test tests/long.test.mjs

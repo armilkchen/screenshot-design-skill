@@ -1,6 +1,6 @@
 {
   "name": "screenshot-design",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Turn raw screenshots into publication-ready visuals with your AI agent.",
   "license": "MIT",
   "type": "module",

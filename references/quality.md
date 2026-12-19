@@ -18,7 +18,7 @@ npx playwright install chromium
 node scripts/capture.mjs "http://localhost:3000/zh/docs/comic-panel-generator" "./work/docs" "a[href*=strip-2]:visible >> nth=1" auto 1280x800
 ```
 
-参数依次是 URL、独立输出前缀、唯一 Playwright 选择器（无目标用 -）、auto 或 1–4、CSS 视口。使用未占用前缀，文件可被重写。auto 以整页 2×、有目标 4× 为上限，在 4000 万像素、单边 16384 内选最高倍率。只拍视口。检查是否有登录跳转、遮挡、动态内容或未加载资源。
+参数依次是 URL、独立输出前缀、唯一 Playwright 选择器（无目标用 -）、auto 或 1–4、CSS 视口。使用未占用前缀，文件可被重写。默认拍视口，auto 以无目标 2×、有目标 4× 为上限，在 4000 万像素、单边 16384 内选最高倍率。整页、独立滚动区和已有长图见[长截图与分段](long-capture.md)。检查是否有登录跳转、遮挡、动态内容或未加载资源。
 
 输出 .png、.capture.json，有目标时还输出 .element.png。元素滚入视口后向外取整 CSS 边界，分别记录 cssRect、原图 rect、字体 CSS 大小与 sourceScale。脚本逐像素核对同次的视口区域和元素，内容变化时停止。跨倍率必须再由 Agent 检查文案、选中态、主题、视口布局一致。生成配置时复制相关字段，捕获记录本身不是渲染配置。
 

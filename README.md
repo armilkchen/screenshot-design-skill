@@ -87,6 +87,27 @@ The [phone capture](examples/inputs/mobile-plan.jpg) at the top becomes a number
 
 [![Three steps to send a story](examples/outputs/34-guide.png)](examples/configs/34-guide.json)
 
+## Long screenshots
+
+> Capture the whole guide. Then scroll the color list separately so I can see every swatch. Split the guide into three images for my post.
+
+The [guide](evaluation/long.html) has two scrollbars. The page shows three colors at once. The panel capture includes all twelve, with the header once.
+
+<table><tr>
+<td width="33%" valign="top"><a href="examples/long/guide.png"><img src="examples/long/guide.png" alt="Complete field guide with its sticky header"></a></td>
+<td width="67%" valign="top"><img src="examples/long/palette.png" alt="The entire scrollable palette from Neutral to Rose"></td>
+</tr></table>
+
+Try the included [capture record](examples/long/guide.capture.json) from the repository after running `npm ci`. This works offline. Use a new output directory each time.
+
+```sh
+node scripts/segment.mjs examples/long/guide.capture.json work/guide-parts 1100
+```
+
+[Part 1](examples/long/parts/part-01.png) · [Part 2](examples/long/parts/part-02.png) · [Part 3](examples/long/parts/part-03.png) · [Capture commands and limits](references/long-capture.md)
+
+You can also pass your own PNG, JPEG or WebP. Each part gets a JSON crop recipe. New captures use optional Playwright. Infinite feeds and changing or virtualized lists need manual review.
+
 ## High-resolution capture
 
 Look at the lettering in the enlarged button on the right. Both PNGs are 1764 × 342. The first enlarges a 186 × 46 crop. The second pairs a 2× page with a 744 × 184 capture of the same element at 4×.

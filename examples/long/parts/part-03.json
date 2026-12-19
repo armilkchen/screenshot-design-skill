@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "mode": "focus",
+  "source": "../guide.png",
+  "canvas": {
+    "padding": 0,
+    "background": "transparent"
+  },
+  "image": {
+    "frame": "none",
+    "radius": 0,
+    "shadow": "none"
+  },
+  "focus": {
+    "crop": {
+      "x": 0,
+      "y": 2093,
+      "width": 1360,
+      "height": 1213
+    }
+  },
+  "output": {
+    "path": "part-03.png"
+  }
+}

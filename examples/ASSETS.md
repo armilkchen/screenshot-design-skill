@@ -4,6 +4,7 @@ The project MIT license covers this Skill's code and documentation. Screenshot s
 
 - **StoryState** · The editor and mobile views use test data. The originals match the product's own documentation fixtures and layout preview. The Clockwork Bird illustration is a [StoryState marketing asset](https://file.storystate.org/production/site/marketing/clockwork-bird-page-01.png). Garden Quest and the button captures come from the [comic panel guide](https://storystate.org/zh/docs/comic-panel-generator). See the [source notes](review.md) and [terms](https://storystate.org/en/terms). These examples do not grant a general license to reuse the artwork.
 - **JSON formatter** · A local test page created for this project. The [source](../evaluation/capture.html), screenshot and button detail are included under the project license.
+- **Field guide** · The [long page](../evaluation/long.html), its scrollable palette and the captures in [long](long/) were created for this project and use the project license.
 - **shadcn/ui** · [Dashboard example](https://ui.shadcn.com/examples/dashboard), shown in case 17. The following [upstream license](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md) applies to the software. No endorsement is implied.
 
 

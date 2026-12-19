@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Screenshot Design · Field guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ee;color:#182f2e;font:16px/1.5 system-ui}
+header,main{padding:0 7%}
+header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2;height:64px;background:#103935;color:white}
+header b:before{content:"";display:inline-block;width:12px;height:12px;border:3px solid #b8ebac;border-radius:5px;margin-right:10px;vertical-align:-3px}
+small,code,em{font:600 13px/1.5 monospace;letter-spacing:.03em}
+small{color:#b8ebac}
+section{padding:36px 0 38px;border-bottom:1px solid #c4cfc6}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;margin:12px 0}
+h1{font-size:48px;letter-spacing:-1.6px}
+h2{font-size:34px}
+p{max-width:56ch;color:#425c57}
+em{color:#166955}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#153c39;color:#d7f5da;border-radius:12px;padding:22px;margin:20px 0 0}
+#presets{background:white;border:1px solid #c4cfc6;height:208px;overflow:auto;border-radius:12px}
+#presets b,#presets div{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:54px}
+#presets b{position:sticky;top:0;background:#def0d9;height:44px;font-size:14px}
+#presets div{border-bottom:1px solid #efefed}
+i{display:inline-block;width:22px;height:22px;margin-right:12px;vertical-align:middle;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+footer{padding:28px 7%;font-weight:600}
+</style>
+<header><b>Screenshot Design</b><small>FIELD GUIDE / 03</small></header>
+<main>
+<section>
+<em>DOCUMENTATION</em>
+<h1>From page to print</h1>
+<p>Capture a page at its original width. Keep a copy of the long image, then choose shorter sections for readers on phones.</p>
+</section>
+<section>
+<em>01 / CAPTURE</em>
+<h2>Keep the context</h2>
+<p>Pick a viewport that shows the controls you need. Scroll to the end to check that every image has loaded.</p>
+<pre><code>node scripts/capture.mjs https://example.org page --full-page</code></pre>
+</section>
+<section>
+<em>02 / COLOR</em>
+<h2>Choose a background</h2>
+<p>Scroll inside this list to compare the full palette. The first five colors are built-in solid backgrounds.</p>
+<div id="presets" tabindex="0" aria-label="Color presets"><b>Color <span>Hex</span></b></div>
+</section>
+<section>
+<em>03 / LAYOUT</em>
+<h2>Give each step room</h2>
+<p>Keep headings with their instructions. Look for the quiet space between cards and avoid cutting through a line of text.</p>
+<pre><code>node scripts/segment.mjs page.capture.json parts 960</code></pre>
+</section>
+<section>
+<em>04 / REVIEW</em>
+<h2>Read the final image</h2>
+<p>Check the seams at full size. Then open the image at the width your readers will see. Can you still read the labels?</p>
+</section>
+</main>
+<footer>Screenshot Design &nbsp; / &nbsp; End of guide</footer>
+<script>
+for(const [name,hex] of Object.entries({Neutral:'eef0f2',Warm:'ede4d6',Cool:'dce8f5',Sage:'ceded2',Dark:'162a29',Paper:'f5f4ee',Lilac:'dccfee',Mint:'b8ebac',Pine:'103935',Clay:'dcab88',Sky:'b3d3f1',Rose:'efbaba'})){
+  document.querySelector('#presets').insertAdjacentHTML('beforeend','<div><span><i style="background:#'+hex+'"></i>'+name+'</span><code>#'+hex.toUpperCase()+'</code></div>')
+}
+</script>
+</html>

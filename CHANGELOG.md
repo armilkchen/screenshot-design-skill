@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.2.0 · Unreleased
+## 0.3.0 · Unreleased
+
+- Capture a full page or the inside of a vertical scroll container with optional Playwright. Warm up lazy content, check overlapping pixels and keep the first header and last footer on stable pages.
+- Split a tall screenshot into contiguous PNGs and editable crop recipes. Capture metadata adds section and heading hints. Existing local images work without Playwright.
+- Add an offline field guide, a scrollable palette and Chromium tests. The three design modes and JSON schema remain unchanged.
+
+## 0.2.0
 
 - English and Simplified Chinese guides, real before/after comparisons, a curated gallery and three additional configurations.
 - **Installer default changed.** No flags now selects Codex only. To retain the previous behavior, pass `--agents=codex,claude-code,cursor`. Existing installations stay in place until explicitly updated. Updates keep a backup and check Sharp and Ajv before switching.

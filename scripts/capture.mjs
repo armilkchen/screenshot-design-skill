@@ -2,17 +2,21 @@ import { createRequire } from 'node:module'
 import { resolve, dirname } from 'node:path'
 import { mkdir, writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
+import { captureLong } from './long-capture.mjs'
 
 // Fresh public pages only. For an authenticated or transient state use the host browser.
-const [url,prefix,selector,ratio='auto',viewport='1280x800'] = process.argv.slice(2)
+const args=process.argv.slice(2)
+const flag=['--full-page','--scroll-area'].includes(args.at(-1)) && args.pop()
+const [url,prefix,selector,ratio='auto',viewport='1280x800'] = args
 const [width,height] = viewport.split('x').map(Number)
 const hasTarget = selector && selector!=='-'
-const scale = ratio==='auto' ? [4,3,2,1].find(n=>(hasTarget||n<=2) &&
+const scale = ratio==='auto' ? [4,3,2,1].find(n=>((hasTarget&&!flag)||n<=2) &&
   width*height*n*n<=40000000 && Math.max(width,height)*n<=16384) : Number(ratio)
-if (!/^https?:\/\//.test(url) || !prefix || !scale || !/^(auto|[1-4])$/.test(ratio) ||
+if (args.length>5 || selector?.startsWith('--') || (flag && Boolean(hasTarget)!==(flag==='--scroll-area')) ||
+    !/^https?:\/\//.test(url) || !prefix || !scale || !/^(auto|[1-4])$/.test(ratio) ||
     !/^\d+x\d+$/.test(viewport) || !width || !height || width*height*scale**2>40000000 ||
     Math.max(width,height)*scale>16384) {
-  throw Error('Usage: node scripts/capture.mjs URL output-prefix [selector|-] [auto|1..4] [1280x800] (max 40 MP)')
+  throw Error('Usage: node scripts/capture.mjs URL output-prefix [selector|-] [auto|1..4] [1280x800] [--full-page | --scroll-area with selector] (max 40 MP)')
 }
 let chromium
 try {
@@ -24,6 +28,13 @@ try {
   const page = await browser.newPage({viewport:{width,height},deviceScaleFactor:scale})
   const response = await page.goto(url,{waitUntil:'load',timeout:45000})
   if (!response?.ok()) throw Error('Page returned HTTP '+response?.status())
+  if (flag) {
+    const {png,meta}=await captureLong(page,hasTarget?selector:null,scale,ratio==='auto')
+    await save({source:resolve(prefix+'.png'),...meta},png)
+  } else await captureViewport(page)
+} finally { await browser.close() }
+
+async function captureViewport(page) {
   const locator = hasTarget ? page.locator(selector) : null
   if (locator) {
     await locator.waitFor({state:'visible',timeout:12000})
@@ -55,8 +66,12 @@ try {
     await mkdir(dirname(result.source),{recursive:true})
     await writeFile(result.element,element)
   }
+  await save(result,screen)
+}
+
+async function save(result,screen) {
   await mkdir(dirname(result.source),{recursive:true})
   await writeFile(result.source,screen)
   await writeFile(prefix+'.capture.json',JSON.stringify(result,null,2)+'\n')
   console.log(JSON.stringify(result))
-} finally { await browser.close() }
+}
