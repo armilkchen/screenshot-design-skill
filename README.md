@@ -7,9 +7,13 @@
   <a href="package.json"><img alt="Node.js 22.12+" src="https://img.shields.io/badge/Node.js-22.12%2B-293b39"></a>
 </p>
 
+<p align="center"><a href="#installation">Installation</a> · <a href="#quick-start">Quick start</a> · <a href="#long-screenshots">Long screenshots</a> · <a href="#gallery">Gallery</a></p>
+
 ![Before and after. A mobile screenshot becomes a three-step guide to writing, choosing panels and sending.](marketing/launch/01-before-after.png)
 
 **Real UI, rendered locally.** Your agent chooses the crop and annotations. The Skill uses the actual screenshot pixels and saves a PNG plus a reusable JSON recipe. No AI redraws or extra AI API key.
+
+**New in v0.3** · [Capture a whole page or a scrollable panel](#long-screenshots), then split it into readable images for a post. Already have a long screenshot? Split it offline.
 
 ## Installation
 
@@ -19,21 +23,21 @@ With Node.js 22.12+, npm and Git, install for **Codex** in your user profile.
 npx --yes github:armilkchen/screenshot-design-skill
 ```
 
-For another host, choose one command. Each installs its own rendering dependencies.
+| Install for | Run one command |
+| --- | --- |
+| Claude Code | `npx --yes github:armilkchen/screenshot-design-skill --agents=claude-code` |
+| Cursor | `npx --yes github:armilkchen/screenshot-design-skill --agents=cursor` |
+| Codex in this project only | `npx --yes github:armilkchen/screenshot-design-skill --agents=codex --project` |
 
-```sh
-npx --yes github:armilkchen/screenshot-design-skill --agents=claude-code
-npx --yes github:armilkchen/screenshot-design-skill --agents=cursor
-npx --yes github:armilkchen/screenshot-design-skill --agents=codex --project
-```
+**Updating?** Add `--force` to your original command. The installer backs up the previous version.
 
-**Windows CLI trials** · Codex completed six tasks. Claude Code and Cursor each produced a 4:3 PNG and reusable JSON. Cursor needed a longer retry with project-specific permissions. [Results and limits](evaluation/README.md)
+**v0.2 · Windows CLI trials** · Codex completed six tasks. Claude Code and Cursor each produced a 4:3 PNG and reusable JSON. Cursor needed a longer retry with project-specific permissions. [Results and limits](evaluation/README.md)
 
 <details>
 <summary>Single host, multiple hosts, updates and manual install</summary>
 
 - `npx --yes github:armilkchen/screenshot-design-skill --agents=codex` selects Codex explicitly. To install all three, use `--agents=codex,claude-code,cursor`.
-- Add `--project` from the project root for a project install. For updates repeat your command with `--force`. The installer prints the backup path. Reinstall optional Playwright after an update.
+- Add `--project` from the project root for a project install. Reinstall optional Playwright after an update.
 - PowerShell can use `npx.cmd` and `npm.cmd`. For a manual install, clone the repo into one of these directories and run `npm ci` there. The community command `npx skills add armilkchen/screenshot-design-skill -g` also needs `npm ci` in its destination.
 
 | Host | User | Project |
@@ -61,6 +65,45 @@ Codex respects `$CODEX_HOME/skills/screenshot-design/` when set.
 
 I built this because I kept leaving my coding session to crop screenshots, move arrows off buttons and redo the same work after a UI change. Now I can swap in a new capture, check the button positions and reuse the layout.
 
+## Long screenshots
+
+> Capture the full guide and the color picker inside it. I want all twelve colors. Then split the guide into three images for my post.
+
+The [sample guide](evaluation/long.html) has two scrollbars. A full-page capture shows just three colors in the picker. Targeting the picker itself reveals all twelve.
+
+<table>
+<tr><th width="33%">Full page</th><th width="67%">Inside the scrollable panel</th></tr>
+<tr>
+<td valign="top"><a href="examples/long/guide.png"><img src="examples/long/guide.png" alt="Six screens joined with a single sticky header"></a></td>
+<td valign="top"><a href="examples/long/palette.png"><img src="examples/long/palette.png" alt="All twelve colors from Neutral to Rose"></a></td>
+</tr></table>
+
+### One long screenshot, three readable sections
+
+Shrinking the entire guide to fit a post makes the text tiny. These three sections keep the original 1,360 px width. The cuts follow gaps in the content, so the images vary in height.
+
+<table><tr>
+<td width="33%" valign="top"><a href="examples/long/parts/part-01.png"><img src="examples/long/parts/part-01.png" alt="Section 1"></a><br><a href="examples/long/parts/part-01.json">Crop recipe 1</a></td>
+<td width="33%" valign="top"><a href="examples/long/parts/part-02.png"><img src="examples/long/parts/part-02.png" alt="Section 2"></a><br><a href="examples/long/parts/part-02.json">Crop recipe 2</a></td>
+<td width="33%" valign="top"><a href="examples/long/parts/part-03.png"><img src="examples/long/parts/part-03.png" alt="Section 3"></a><br><a href="examples/long/parts/part-03.json">Crop recipe 3</a></td>
+</tr></table>
+
+<details>
+<summary>Reproduce these three images offline</summary>
+
+From a clone of this repository, run the following commands with a new output directory. The [capture record](examples/long/guide.capture.json) provides layout hints. The last argument is a target height in source pixels.
+
+```sh
+npm ci
+node scripts/segment.mjs examples/long/guide.capture.json work/guide-parts 1100
+```
+
+You can replace the capture record with a PNG, JPEG or WebP path. Each section gets its own PNG and JSON crop recipe.
+
+</details>
+
+For new captures, use your agent’s browser or [set up Playwright](references/long-capture.md) for `--full-page` and `--scroll-area`. The standalone script starts a fresh browser session. Check the joins and pinned headers before sharing. Infinite feeds and virtualized lists can leave gaps.
+
 ## Design modes · Before & After
 
 ### Beautify · Screenshot beautification
@@ -86,27 +129,6 @@ Find the layout selector without losing the surrounding canvas. [Spotlight confi
 The [phone capture](examples/inputs/mobile-plan.jpg) at the top becomes a numbered guide. Captions sit beside the controls so readers can still see the labels. [English recipe](examples/configs/34-guide.json) · [Chinese version](examples/outputs/13-sidebar.png)
 
 [![Three steps to send a story](examples/outputs/34-guide.png)](examples/configs/34-guide.json)
-
-## Long screenshots
-
-> Capture the whole guide. Then scroll the color list separately so I can see every swatch. Split the guide into three images for my post.
-
-The [guide](evaluation/long.html) has two scrollbars. The page shows three colors at once. The panel capture includes all twelve, with the header once.
-
-<table><tr>
-<td width="33%" valign="top"><a href="examples/long/guide.png"><img src="examples/long/guide.png" alt="Complete field guide with its sticky header"></a></td>
-<td width="67%" valign="top"><img src="examples/long/palette.png" alt="The entire scrollable palette from Neutral to Rose"></td>
-</tr></table>
-
-Try the included [capture record](examples/long/guide.capture.json) from the repository after running `npm ci`. This works offline. Use a new output directory each time.
-
-```sh
-node scripts/segment.mjs examples/long/guide.capture.json work/guide-parts 1100
-```
-
-[Part 1](examples/long/parts/part-01.png) · [Part 2](examples/long/parts/part-02.png) · [Part 3](examples/long/parts/part-03.png) · [Capture commands and limits](references/long-capture.md)
-
-You can also pass your own PNG, JPEG or WebP. Each part gets a JSON crop recipe. New captures use optional Playwright. Infinite feeds and changing or virtualized lists need manual review.
 
 ## High-resolution capture
 

@@ -7,9 +7,13 @@
   <a href="package.json"><img alt="Node.js 22.12+" src="https://img.shields.io/badge/Node.js-22.12%2B-293b39"></a>
 </p>
 
+<p align="center"><a href="#安装">安装</a> · <a href="#快速上手">快速上手</a> · <a href="#长截图与分段">长截图与分段</a> · <a href="#精选案例">精选案例</a></p>
+
 ![手机原图与三步教程对比，依次标注输入、选择分格数和发送。](marketing/launch/01-before-after.png)
 
 **保留真实界面，在本地渲染。** Agent 选择取景和标注位置，Skill 用截图原有的像素合成 PNG。每张图都配一份可复用的 JSON，无需生图或额外的 AI API。
+
+**v0.3 新增** · [截取整个网页或单独截取滚动面板](#长截图与分段)，再把长图拆成适合发帖的几张图。已有长截图也能离线分段。
 
 ## 安装
 
@@ -19,21 +23,21 @@
 npx --yes github:armilkchen/screenshot-design-skill
 ```
 
-使用其他工具时，任选一条命令。每个宿主会单独安装渲染依赖。
+| 安装目标 | 任选一条执行 |
+| --- | --- |
+| Claude Code | `npx --yes github:armilkchen/screenshot-design-skill --agents=claude-code` |
+| Cursor | `npx --yes github:armilkchen/screenshot-design-skill --agents=cursor` |
+| 仅当前项目的 Codex | `npx --yes github:armilkchen/screenshot-design-skill --agents=codex --project` |
 
-```sh
-npx --yes github:armilkchen/screenshot-design-skill --agents=claude-code
-npx --yes github:armilkchen/screenshot-design-skill --agents=cursor
-npx --yes github:armilkchen/screenshot-design-skill --agents=codex --project
-```
+**从旧版升级**时，在原安装命令末尾加上 `--force`。安装器会备份旧版。
 
-**Windows 命令行实测** · Codex 完成六个场景。Claude Code 和 Cursor 均生成了 4:3 成品与可复用 JSON。Cursor 在临时项目中配置权限、延长时限后通过。[结果与限制](evaluation/README.md)
+**v0.2 · Windows 命令行实测** · Codex 完成六个场景。Claude Code 和 Cursor 均生成了 4:3 成品与可复用 JSON。Cursor 在临时项目中配置权限、延长时限后通过。[结果与限制](evaluation/README.md)
 
 <details>
 <summary>指定宿主、多工具安装、更新和手动安装</summary>
 
-- `npx --yes github:armilkchen/screenshot-design-skill --agents=codex` 显式指定 Codex。三个宿主一起安装可用 `--agents=codex,claude-code,cursor`.
-- 项目级安装请在项目根目录追加 `--project`。更新时沿用原命令并加 `--force`。安装器会显示备份位置。更新后如需 Playwright 请重新安装。
+- `npx --yes github:armilkchen/screenshot-design-skill --agents=codex` 显式指定 Codex。三个宿主一起安装可用 `--agents=codex,claude-code,cursor`。
+- 项目级安装请在项目根目录追加 `--project`。更新后如需 Playwright 请重新安装。
 - PowerShell 可使用 `npx.cmd` 和 `npm.cmd`。手动安装时，将仓库克隆到下列任一目录并在其中运行 `npm ci`。使用社区命令 `npx skills add armilkchen/screenshot-design-skill -g` 后也需在目标目录运行 `npm ci`。
 
 | 工具 | 当前用户 | 当前项目 |
@@ -61,6 +65,45 @@ npx --yes github:armilkchen/screenshot-design-skill --agents=codex --project
 
 我做项目时，经常为了讲清一个按钮的位置，专门打开修图工具裁图、画箭头。等界面一改，又得照着旧图重做一遍。我做这个 Skill，就是想把这些事留在同一个对话里。下次换张截图，核对按钮位置，就能沿用原来的排版。
 
+## 长截图与分段
+
+> 把指南整页截下来，再单独截一张里面的配色列表，十二种颜色都要。最后把指南拆成三张图，方便发帖。
+
+[示例指南](evaluation/long.html)里有两条滚动条。截完整页，配色面板里仍然只看得到三种颜色。单独滚动并截取面板，就能看到全部十二种。
+
+<table>
+<tr><th width="33%">整页截图</th><th width="67%">面板内部的完整列表</th></tr>
+<tr>
+<td valign="top"><a href="examples/long/guide.png"><img src="examples/long/guide.png" alt="六次截图拼接，顶部导航只出现一次"></a></td>
+<td valign="top"><a href="examples/long/palette.png"><img src="examples/long/palette.png" alt="从 Neutral 到 Rose 的十二种颜色"></a></td>
+</tr></table>
+
+### 一张长图，分成三段
+
+把整页缩进一张配图，正文就很难读了。下面三张图都保留了原图的 1,360 像素宽度，切分位置尽量选在内容间隙，因此每张图的高度略有不同。
+
+<table><tr>
+<td width="33%" valign="top"><a href="examples/long/parts/part-01.png"><img src="examples/long/parts/part-01.png" alt="第 1 段"></a><br><a href="examples/long/parts/part-01.json">分段配置 1</a></td>
+<td width="33%" valign="top"><a href="examples/long/parts/part-02.png"><img src="examples/long/parts/part-02.png" alt="第 2 段"></a><br><a href="examples/long/parts/part-02.json">分段配置 2</a></td>
+<td width="33%" valign="top"><a href="examples/long/parts/part-03.png"><img src="examples/long/parts/part-03.png" alt="第 3 段"></a><br><a href="examples/long/parts/part-03.json">分段配置 3</a></td>
+</tr></table>
+
+<details>
+<summary>离线复现这三张图</summary>
+
+在克隆的仓库根目录运行以下命令，输出目录需尚不存在。[截图记录](examples/long/guide.capture.json)提供页面布局信息。最后一个参数是期望的单段高度，单位为原图像素。
+
+```sh
+npm ci
+node scripts/segment.mjs examples/long/guide.capture.json work/guide-parts 1100
+```
+
+也可以把截图记录换成 PNG、JPEG 或 WebP 文件路径。每段都会生成一张 PNG 和一份可复用的 JSON 裁剪配置。
+
+</details>
+
+重新截图可使用 Agent 自带的浏览器，也可以[安装 Playwright](references/long-capture.md)，使用 `--full-page` 截整页或 `--scroll-area` 截面板。独立脚本会打开新的浏览器会话，不继承登录状态。发布前请检查拼接处和固定导航，遇到无限滚动或虚拟列表时可能漏掉内容。
+
 ## 三种设计模式 · 原图与成品
 
 ### Beautify · 基础美化
@@ -86,27 +129,6 @@ npx --yes github:armilkchen/screenshot-design-skill --agents=codex --project
 首屏的[手机原图](examples/inputs/mobile-plan.jpg)裁出操作区后，编号对应右侧说明，不遮住控件文字。[中文配置](examples/configs/13-sidebar.json) · [英文版](examples/outputs/34-guide.png)
 
 [![输入、选择分格数和发送](examples/outputs/13-sidebar.png)](examples/configs/13-sidebar.json)
-
-## 长截图与分段
-
-> 把整篇指南截下来，再单独截一张完整的配色列表。指南按章节分成三张，方便发帖。
-
-这份[示例指南](evaluation/long.html)有两层滚动。左边是完整页面，列表只露出三行。右边单独滚动列表，截到了全部 12 种颜色，表头只保留一次。
-
-<table><tr>
-<td width="33%" valign="top"><a href="examples/long/guide.png"><img src="examples/long/guide.png" alt="整页截图，保留顶部导航"></a></td>
-<td width="67%" valign="top"><img src="examples/long/palette.png" alt="从中性灰到玫瑰色的完整滚动列表"></td>
-</tr></table>
-
-在仓库安装依赖后，可以直接用这份[截图记录](examples/long/guide.capture.json)离线试跑。每次指定一个新的输出目录。
-
-```sh
-node scripts/segment.mjs examples/long/guide.capture.json work/guide-parts 1100
-```
-
-[第 1 张](examples/long/parts/part-01.png) · [第 2 张](examples/long/parts/part-02.png) · [第 3 张](examples/long/parts/part-03.png) · [截图命令与限制](references/long-capture.md)
-
-也可以传入已有的 PNG、JPEG 或 WebP，每段都会生成可编辑的 JSON 裁剪配置。重新截图时可使用 Playwright。无限滚动、动态内容和虚拟列表需要人工复核。
 
 ## 高清截图
 
