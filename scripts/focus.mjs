@@ -1,4 +1,5 @@
 import sharp from 'sharp'
+import { annotate } from './notes.mjs'
 
 const extract = ({x,y,width,height}) => ({left:x,top:y,width,height})
 const overlaps = (a,b) => a.x < b.x+b.width && b.x < a.x+a.width &&
@@ -40,6 +41,7 @@ export async function prepare(input,size,focus={},redactions=[],numbered=false,q
     const tile = await sharp(small).resize(width,height,{fit:'fill',kernel:'nearest'}).png().toBuffer()
     input = sharp(await input.composite([{input:tile,left,top},...solids]).png().toBuffer())
   }
+  if (focus.notes) return annotate(input,crop,focus,d,redactions)
   if (!targets.length) return focus.crop ? input.extract(extract(crop)) : input
   const {width,height} = crop
   const px = n=>Math.round(n*factor)

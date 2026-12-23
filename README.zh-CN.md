@@ -13,7 +13,7 @@
 
 **保留真实界面，在本地渲染。** Agent 选择取景和标注位置，Skill 用截图原有的像素合成 PNG。每张图都配一份可复用的 JSON，无需生图或额外的 AI API。
 
-**v0.3 新增** · [截取整个网页或单独截取滚动面板](#长截图与分段)，再把长图拆成适合发帖的几张图。已有长截图也能离线分段。
+**v0.3 新增** · [在原文旁标出译文和注释](#原图标注)，也可以[截取整个网页或滚动面板](#长截图与分段)，再把长图拆成适合发帖的几张图。
 
 ## 安装
 
@@ -129,6 +129,18 @@ node scripts/segment.mjs examples/long/guide.capture.json work/guide-parts 1100
 首屏的[手机原图](examples/inputs/mobile-plan.jpg)裁出操作区后，编号对应右侧说明，不遮住控件文字。[中文配置](examples/configs/13-sidebar.json) · [英文版](examples/outputs/34-guide.png)
 
 [![输入、选择分格数和发送](examples/outputs/13-sidebar.png)](examples/configs/13-sidebar.json)
+
+### 原图标注
+
+> 保留英文原文。在简介旁标上「支持文本和图片审核」，在 free to use 旁标上「审核接口免费使用」。
+
+![OpenAI Moderation 文档中的两处中文标注](examples/notes/moderation.png)
+
+第一条自动放在简介右边的留白里。第二条手动放在 free to use 下方。给论文图表做笔记时，还可以把解释分成两行，用短引线指回对应符号。
+
+![《Attention Is All You Need》图 2 中分别指向 Mask 和 Scale 的两条多行注释](examples/notes/paper.png)
+
+译文由你或 Agent 提供。默认导出完整截图，这里只展示[标注区域](examples/ASSETS.md)。定位、换行和避让规则见 [`focus.notes` 配置示例](references/focus.md#原图标注)。
 
 ## 高清截图
 

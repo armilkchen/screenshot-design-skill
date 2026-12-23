@@ -1,9 +1,11 @@
 ---
 name: screenshot-design
-description: Design high-resolution PNGs from real screenshots for documentation, tutorials, blogs and social posts. Capture full pages and scroll areas or split tall screenshots. Use for 长截图、整页截图、滚动截图、长图分段、高清截图、截图美化、调整比例、局部聚焦、裁剪、高亮、放大、箭头、编号、隐私遮挡、教程配图、图文步骤 and mixed landscape/portrait screenshot placement.
+description: Design high-resolution PNGs from real screenshots for documentation, tutorials, blogs and social posts. Add inline translations and margin notes to papers or UI. Capture full pages and scroll areas or split tall screenshots. Use for 原图标注、截图翻译、论文批注、长截图、整页截图、滚动截图、长图分段、高清截图、截图美化、调整比例、局部聚焦、裁剪、高亮、放大、箭头、编号、隐私遮挡、教程配图、图文步骤 and mixed landscape/portrait screenshot placement.
 ---
 
 # Screenshot Design
+
+For inline translations and short explanations use [focus.notes](references/focus.md#原图标注). Supply the wording in JSON. Keep the full source, check each original phrase and place labels in nearby whitespace. Inspect all lines and labels at native size before delivery.
 
 For a long page, a scrolling panel or a tall source image, read [long capture](references/long-capture.md) first. Choose the entire page for archives, the actual scroll container for a list, or section PNGs for reading. Keep the original. Check every seam, heading, first and last item and all sensitive areas before delivery. Use the host browser for private sessions.
 

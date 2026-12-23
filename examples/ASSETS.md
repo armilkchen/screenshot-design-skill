@@ -2,6 +2,8 @@
 
 The project MIT license covers this Skill's code and documentation. Screenshot subjects and embedded artwork retain their original rights.
 
+- **Inline notes** · [OpenAI Moderation guide](https://platform.openai.com/docs/guides/moderation) and Figure 2 from Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762), page 4. The [previews](notes/) are cropped excerpts with Chinese annotations added for demonstration.
+
 - **StoryState** · The editor and mobile views use test data. The originals match the product's own documentation fixtures and layout preview. The Clockwork Bird illustration is a [StoryState marketing asset](https://file.storystate.org/production/site/marketing/clockwork-bird-page-01.png). Garden Quest and the button captures come from the [comic panel guide](https://storystate.org/zh/docs/comic-panel-generator). See the [source notes](review.md) and [terms](https://storystate.org/en/terms). These examples do not grant a general license to reuse the artwork.
 - **JSON formatter** · A local test page created for this project. The [source](../evaluation/capture.html), screenshot and button detail are included under the project license.
 - **Field guide** · The [long page](../evaluation/long.html), its scrollable palette and the captures in [long](long/) were created for this project and use the project license.

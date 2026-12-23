@@ -13,7 +13,7 @@
 
 **Real UI, rendered locally.** Your agent chooses the crop and annotations. The Skill uses the actual screenshot pixels and saves a PNG plus a reusable JSON recipe. No AI redraws or extra AI API key.
 
-**New in v0.3** · [Capture a whole page or a scrollable panel](#long-screenshots), then split it into readable images for a post. Already have a long screenshot? Split it offline.
+**New in v0.3** · [Add translations beside the original text](#inline-translations-and-notes) or [capture a whole page or scrollable panel](#long-screenshots) and split it into readable sections.
 
 ## Installation
 
@@ -129,6 +129,18 @@ Find the layout selector without losing the surrounding canvas. [Spotlight confi
 The [phone capture](examples/inputs/mobile-plan.jpg) at the top becomes a numbered guide. Captions sit beside the controls so readers can still see the labels. [English recipe](examples/configs/34-guide.json) · [Chinese version](examples/outputs/13-sidebar.png)
 
 [![Three steps to send a story](examples/outputs/34-guide.png)](examples/configs/34-guide.json)
+
+### Inline translations and notes
+
+> Keep the English visible. Add “支持文本和图片审核” beside the introduction and “审核接口免费使用” beside “free to use”.
+
+![Two Chinese notes beside the original English in the OpenAI Moderation guide](examples/notes/moderation.png)
+
+The first note found space to the right. The second sits just below “free to use” at a position chosen by hand. For a dense diagram, split a note across lines and use a short leader to point to the symbol.
+
+![Two multiline notes pointing to Mask and Scale in Figure 2 of Attention Is All You Need](examples/notes/paper.png)
+
+You or your agent supply the wording. The renderer keeps the full screenshot by default. These previews show [excerpts](examples/ASSETS.md). See [`focus.notes` and the example JSON](references/focus.md#原图标注) for positioning, line breaks and overlap checks.
 
 ## High-resolution capture
 

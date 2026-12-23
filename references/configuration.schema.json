@@ -443,8 +443,23 @@
     "focus": {
       "type": "object",
       "additionalProperties": false,
+      "not": { "required": ["notes", "targets"] },
       "required": [],
       "properties": {
+        "notes": {
+          "type": "array", "minItems": 1, "maxItems": 16,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["rect", "text"],
+            "properties": {
+              "rect": { "$ref": "#/definitions/rect" },
+              "text": { "type": "string", "pattern": "\\S", "maxLength": 120 },
+              "position": { "$ref": "#/definitions/point" },
+              "leader": { "type": "boolean" },
+              "fontSize": { "type": "integer", "minimum": 10, "maximum": 64 }
+            }
+          }
+        },
         "crop": {
           "$ref": "#/definitions/rect"
         },
@@ -473,6 +488,7 @@
         }
       },
       "anyOf": [
+        { "required": ["notes"] },
         {
           "required": [
             "crop"

@@ -1,5 +1,31 @@
 # Focus 与隐私遮挡
 
+## 原图标注
+
+Use `focus.notes` for caller-supplied translations and comments. Measure the target rectangle and optional label origin in native source pixels. The renderer searches nearby flat areas when position is omitted. Inspect the result and move labels manually if needed.
+
+```json
+{
+  "version": "1.0",
+  "mode": "focus",
+  "source": "moderation.png",
+  "focus": {
+    "notes": [
+      { "rect": {"x":65,"y":305,"width":702,"height":40}, "text":"支持文本和图片审核", "fontSize":24, "leader":true },
+      { "rect": {"x":411,"y":868,"width":551,"height":34}, "text":"审核接口免费使用", "position":{"x":716,"y":921}, "fontSize":24, "leader":true }
+    ]
+  },
+  "output": { "path": "annotated.png" }
+}
+```
+
+- 默认保留全图，不加边框、底色或留白。每个 `rect` 框住原文，仅用于定位和保护，不绘制矩形。与 `focus.targets` 分开使用。
+- 调用方提供短注释，最多 120 个字符。用 `\n` 换行，如 `可选掩码\n屏蔽指定位置`。本机需有中文字体。`fontSize` 为原图像素，默认 18 × sourceScale。
+- `position` 是标签左上角。省略时优先找附近纯色区域。手动位置优先预留。`leader` 默认关闭，设为 true 时连接两框最近的边缘。
+- 自动排布只看像素，不识别语义。用 `focus.avoid` 保护相邻正文和图表。越界、遮住目标、标签相撞或找不到留白时会停止并指出条目。调整位置、换行或关闭引线后重试，检查未声明的文字是否仍可读。
+
+## 局部聚焦
+
 先看原图，按用户说的控件名称、位置、选中状态确认目标。定位由宿主 Agent 完成，脚本只执行坐标。不要根据相似页面猜位置。
 
 | 读者的问题 | 最少需要的处理 |

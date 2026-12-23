@@ -4,7 +4,8 @@
 
 - Capture a full page or the inside of a vertical scroll container with optional Playwright. Warm up lazy content, check overlapping pixels and keep the first header and last footer on stable pages.
 - Split a tall screenshot into contiguous PNGs and editable crop recipes. Capture metadata adds section and heading hints. Existing local images work without Playwright.
-- Add an offline field guide, a scrollable palette and Chromium tests. The three design modes and JSON schema remain unchanged.
+- Add an offline field guide, a scrollable palette and Chromium tests.
+- Place inline translations and multiline notes with `focus.notes`. Keep the original image by default, choose whitespace or explicit coordinates, and optionally draw short leaders.
 
 ## 0.2.0
 

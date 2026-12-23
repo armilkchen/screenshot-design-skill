@@ -57,8 +57,12 @@ async function screenshot({source,focus,redactions,sourceScale=1,textHeight},num
 
 async function render(file) {
   const config = await load(file)
-  const { output, canvas:c={}, image:i={}, tutorial,exportOptions } = config
+  const { output, canvas={}, image:i={}, tutorial,exportOptions } = config
+  const original = config.mode==='focus' && config.focus.notes
+  const c = original ? {padding:0,background:'transparent',...canvas} : canvas
   const {scale:d=1,displayWidth, optimize} = exportOptions
+  // Preserve even odd native dimensions when a high-DPI screenshot only needs notes.
+  const nativeNotes = original && !exportOptions.scale && !canvas.width && !canvas.height && !canvas.ratio
   const dest = await stat(output).catch(err => { if (err.code!=='ENOENT') throw err })
   if (dest) {
     const json = await stat(file)
@@ -83,12 +87,12 @@ async function render(file) {
   }
   const shots = []
   async function readShot(item,numbered) {
-    const shot = await screenshot(item,numbered,d)
+    const shot = await screenshot(item,numbered,nativeNotes ? item.sourceScale??1 : d)
     shots.push(shot)
     return shot
   }
   const {view,width:sw,height:sh} = tutorial ? await composeTutorial(config,readShot,d) : await readShot(config)
-  const { frame='card', shadow='soft', radius=frame==='none'?0:14 } = i
+  const { frame=original?'none':'card', shadow='soft', radius=frame==='none'?0:14 } = i
   const r=radius*d
   const { w,h,iw,ih,bar,resize,x,y } = layout(Math.ceil(sw/d),Math.ceil(sh/d),c,frame,d)
   for (const shot of shots) {
