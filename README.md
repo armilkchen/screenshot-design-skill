@@ -7,13 +7,13 @@
   <a href="package.json"><img alt="Node.js 22.12+" src="https://img.shields.io/badge/Node.js-22.12%2B-293b39"></a>
 </p>
 
-<p align="center"><a href="#installation">Installation</a> · <a href="#quick-start">Quick start</a> · <a href="#long-screenshots">Long screenshots</a> · <a href="#gallery">Gallery</a></p>
+<p align="center"><a href="#installation">Installation</a> · <a href="#quick-start">Quick start</a> · <a href="#inline-translations-and-notes">Annotation styles</a> · <a href="#long-screenshots">Long screenshots</a> · <a href="#gallery">Gallery</a></p>
 
 ![Before and after. A mobile screenshot becomes a three-step guide to writing, choosing panels and sending.](marketing/launch/01-before-after.png)
 
 **Real UI, rendered locally.** Your agent chooses the crop and annotations. The Skill uses the actual screenshot pixels and saves a PNG plus a reusable JSON recipe. No AI redraws or extra AI API key.
 
-**New in v0.3** · [Add translations beside the original text](#inline-translations-and-notes) or [capture a whole page or scrollable panel](#long-screenshots) and split it into readable sections.
+**New in v0.4** · [Write in the margins, circle a symbol or highlight a phrase](#inline-translations-and-notes). You can also [capture a whole page or scrollable panel](#long-screenshots) and split it into readable sections.
 
 ## Installation
 
@@ -64,6 +64,31 @@ Codex respects `$CODEX_HOME/skills/screenshot-design/` when set.
 > Turn these screenshots into a step-by-step tutorial with numbered annotations.
 
 I built this because I kept leaving my coding session to crop screenshots, move arrows off buttons and redo the same work after a UI change. Now I can swap in a new capture, check the button positions and reuse the layout.
+
+## Inline translations and notes
+
+> In Figure 2, draw a red box around Mask and circle Scale. Add two short explanations in blue handwriting in the left margin. Keep the English labels visible.
+
+![Handwritten Chinese notes connected to Mask and Scale in Figure 2 of Attention Is All You Need](examples/notes/handwritten.png)
+
+Choose **Minimal** for quiet labels, **Handwritten** for pen strokes and margin notes, or **Highlighter** to emphasize a phrase. Change the ink, font or background per note. The handwritten preset includes [Ma Shan Zheng](fonts/OFL.txt) for Chinese text.
+
+![Three treatments of the same paper and documentation excerpts](examples/notes/styles.png)
+
+Mix styles in a single screenshot. Try a red wavy underline under “free to use” and a blue handwritten translation below it.
+
+<details>
+<summary>See how two translations fit around the original text</summary>
+
+> Keep the English visible. Add “支持文本和图片审核” beside the introduction and “审核接口免费使用” beside “free to use”.
+
+![Two Chinese notes beside the original English in the OpenAI Moderation guide](examples/notes/moderation.png)
+
+The first note found space to the right. The second sits just below “free to use” at a position chosen by hand.
+
+</details>
+
+You or your agent supply the wording. The renderer keeps the full screenshot by default. These previews show [excerpts](examples/ASSETS.md). See [`focus.notes` and the example JSON](references/focus.md#原图标注) for positioning, line breaks and overlap checks.
 
 ## Long screenshots
 
@@ -129,18 +154,6 @@ Find the layout selector without losing the surrounding canvas. [Spotlight confi
 The [phone capture](examples/inputs/mobile-plan.jpg) at the top becomes a numbered guide. Captions sit beside the controls so readers can still see the labels. [English recipe](examples/configs/34-guide.json) · [Chinese version](examples/outputs/13-sidebar.png)
 
 [![Three steps to send a story](examples/outputs/34-guide.png)](examples/configs/34-guide.json)
-
-### Inline translations and notes
-
-> Keep the English visible. Add “支持文本和图片审核” beside the introduction and “审核接口免费使用” beside “free to use”.
-
-![Two Chinese notes beside the original English in the OpenAI Moderation guide](examples/notes/moderation.png)
-
-The first note found space to the right. The second sits just below “free to use” at a position chosen by hand. For a dense diagram, split a note across lines and use a short leader to point to the symbol.
-
-![Two multiline notes pointing to Mask and Scale in Figure 2 of Attention Is All You Need](examples/notes/paper.png)
-
-You or your agent supply the wording. The renderer keeps the full screenshot by default. These previews show [excerpts](examples/ASSETS.md). See [`focus.notes` and the example JSON](references/focus.md#原图标注) for positioning, line breaks and overlap checks.
 
 ## High-resolution capture
 

@@ -7,6 +7,8 @@ description: Design high-resolution PNGs from real screenshots for documentation
 
 For inline translations and short explanations use [focus.notes](references/focus.md#原图标注). Supply the wording in JSON. Keep the full source, check each original phrase and place labels in nearby whitespace. Inspect all lines and labels at native size before delivery.
 
+Choose `focus.noteStyle` for 原图标注. Keep `minimal` for plain translations, use `handwritten` for 手写批注 and `highlighter` for 荧光笔. Aim marks at short phrases, leave clear space outside rectangles for strokes and verify symbols, descenders and nearby rows remain legible. Use circles for compact symbols and boxes for longer text.
+
 For a long page, a scrolling panel or a tall source image, read [long capture](references/long-capture.md) first. Choose the entire page for archives, the actual scroll container for a list, or section PNGs for reading. Keep the original. Check every seam, heading, first and last item and all sensitive areas before delivery. Use the host browser for private sessions.
 
 1. Identify destination, required state, aspect ratio and what readers must recognize or read. Preserve explicit choices. Choose beautify for presentation, focus for crops or single highlights, tutorial for ordered actions. Use solid redaction for sensitive data in all modes. Reserve mosaic (马赛克) for non-sensitive distractions. Each JSON exports one PNG.

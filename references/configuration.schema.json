@@ -446,6 +446,7 @@
       "not": { "required": ["notes", "targets"] },
       "required": [],
       "properties": {
+        "noteStyle": { "enum": ["minimal","handwritten","highlighter"] },
         "notes": {
           "type": "array", "minItems": 1, "maxItems": 16,
           "items": {
@@ -456,6 +457,12 @@
               "text": { "type": "string", "pattern": "\\S", "maxLength": 120 },
               "position": { "$ref": "#/definitions/point" },
               "leader": { "type": "boolean" },
+              "style": { "$ref": "#/definitions/focus/properties/noteStyle" },
+              "color": { "$ref": "#/definitions/focus/properties/accent" },
+              "markColor": { "$ref": "#/definitions/focus/properties/accent" },
+              "background": { "anyOf": [{ "const":"transparent" },{ "$ref":"#/definitions/focus/properties/accent" }] },
+              "fontFamily": { "type":"string", "minLength":1, "maxLength":80, "pattern":"^[^<>\\r\\n]+$" },
+              "mark": { "enum":["none","underline","wave","box","circle","highlight"] },
               "fontSize": { "type": "integer", "minimum": 10, "maximum": 64 }
             }
           }
@@ -501,6 +508,7 @@
         }
       ],
       "dependencies": {
+        "noteStyle": ["notes"],
         "spotlight": [
           "targets"
         ]

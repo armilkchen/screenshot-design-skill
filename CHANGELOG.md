@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.3.0 · Unreleased
+## 0.4.0 · Unreleased
+
+- Add handwritten and highlighter notes alongside the original minimal labels. Customize fonts, colors, underlines, waves, boxes and circles. Bundle Ma Shan Zheng under the SIL Open Font License.
+
+## 0.3.0
 
 - Capture a full page or the inside of a vertical scroll container with optional Playwright. Warm up lazy content, check overlapping pixels and keep the first header and last footer on stable pages.
 - Split a tall screenshot into contiguous PNGs and editable crop recipes. Capture metadata adds section and heading hints. Existing local images work without Playwright.

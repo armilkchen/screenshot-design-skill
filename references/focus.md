@@ -24,6 +24,32 @@ Use `focus.notes` for caller-supplied translations and comments. Measure the tar
 - `position` 是标签左上角。省略时优先找附近纯色区域。手动位置优先预留。`leader` 默认关闭，设为 true 时连接两框最近的边缘。
 - 自动排布只看像素，不识别语义。用 `focus.avoid` 保护相邻正文和图表。越界、遮住目标、标签相撞或找不到留白时会停止并指出条目。调整位置、换行或关闭引线后重试，检查未声明的文字是否仍可读。
 
+### 标注风格 · Annotation styles
+
+Set `focus.noteStyle` once or override `style` on a single note. Use native pixel coordinates, including for manually placed labels. Check for clipping and collisions around the target, since ink can extend beyond it.
+
+| noteStyle | 默认效果 |
+| --- | --- |
+| `minimal` | 原有薄荷色底，无额外笔画 |
+| `handwritten` | 内置马善政手写体、透明底、蓝色下划线，开启 leader 时使用弧线 |
+| `highlighter` | 淡黄色标签，在目标原文上加半透明荧光笔 |
+
+每条注释可覆盖 `color`（文字与引线）、`markColor`（圈线或荧光笔）、`background`（标签底色）。颜色使用六位十六进制，底色还支持 `transparent`。用 `fontFamily` 指定本机字体，缺字时取决于系统回退。手写体为 [Ma Shan Zheng](../fonts/OFL.txt)。
+
+`mark` 任选 `none`、`underline`、`wave`、`box`、`circle` 或 `highlight`。只框关键词，圈线外留空，避免碰到相邻正文。深色界面请换浅色笔。下面是一条可放入 `focus.notes` 的注释。
+
+```json
+{
+  "rect": {"x":811,"y":868,"width":149,"height":33},
+  "text":"审核接口免费使用",
+  "style":"handwritten",
+  "position":{"x":735,"y":914},
+  "fontSize":29,
+  "mark":"wave",
+  "markColor":"#ce4436"
+}
+```
+
 ## 局部聚焦
 
 先看原图，按用户说的控件名称、位置、选中状态确认目标。定位由宿主 Agent 完成，脚本只执行坐标。不要根据相似页面猜位置。

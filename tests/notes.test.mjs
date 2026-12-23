@@ -12,6 +12,34 @@ const rect={x:230,y:90,width:70,height:30}
 const input=()=>sharp({create:{...size,channels:3,background:'#fff'}})
 const note={rect,text:'变量 <x>\n说明 & y',fontSize:16,leader:true}
 
+test('pen styles are deterministic and minimal remains the default',async()=>{
+  const draw=async(noteStyle,custom={})=>{
+    const n={...note,position:{x:10,y:80},...custom}
+    return (await prepare(input(),size,{noteStyle,notes:[n]})).png().toBuffer()
+  }
+  assert.deepEqual(await draw(),await draw('minimal'))
+  const results=new Set()
+  for (const mark of ['none','box','wave','underline','circle','highlight']) {
+    const ink=await draw('handwritten',{mark})
+    assert.deepEqual(ink,await draw('handwritten',{mark}))
+    results.add(ink.toString('base64'))
+  }
+  assert.equal(results.size,6)
+  assert.notDeepEqual(await draw('minimal'),await draw('minimal',{color:'#ed1212',background:'transparent'}))
+})
+
+test('highlighter preserves black type and pixels outside the mark',async()=>{
+  const base=Buffer.alloc(size.width*size.height*3,255)
+  const offset=x=>(105*size.width+x)*3
+  base.fill(0,offset(250),offset(251))
+  const source=sharp(base,{raw:{...size,channels:3}})
+  const out=await prepare(source,size,{noteStyle:'highlighter',notes:[{rect,text:'test',position:{x:10,y:10}}]})
+  const pixels=await out.removeAlpha().raw().toBuffer()
+  assert.deepEqual(pixels.subarray(offset(250),offset(251)),Buffer.alloc(3))
+  assert.ok(pixels[offset(260)+2]<240)
+  assert.deepEqual(pixels.subarray(offset(310),offset(311)),Buffer.alloc(3,255))
+})
+
 test('notes preserve native dimensions and source text, avoid busy space and adjacent notes',async t=>{
   const dir=await mkdtemp(join(tmpdir(),'notes '))
   t.after(()=>rm(dir,{recursive:true,force:true}))

@@ -7,13 +7,13 @@
   <a href="package.json"><img alt="Node.js 22.12+" src="https://img.shields.io/badge/Node.js-22.12%2B-293b39"></a>
 </p>
 
-<p align="center"><a href="#安装">安装</a> · <a href="#快速上手">快速上手</a> · <a href="#长截图与分段">长截图与分段</a> · <a href="#精选案例">精选案例</a></p>
+<p align="center"><a href="#安装">安装</a> · <a href="#快速上手">快速上手</a> · <a href="#原图标注">手写批注</a> · <a href="#长截图与分段">长截图与分段</a> · <a href="#精选案例">精选案例</a></p>
 
 ![手机原图与三步教程对比，依次标注输入、选择分格数和发送。](marketing/launch/01-before-after.png)
 
 **保留真实界面，在本地渲染。** Agent 选择取景和标注位置，Skill 用截图原有的像素合成 PNG。每张图都配一份可复用的 JSON，无需生图或额外的 AI API。
 
-**v0.3 新增** · [在原文旁标出译文和注释](#原图标注)，也可以[截取整个网页或滚动面板](#长截图与分段)，再把长图拆成适合发帖的几张图。
+**v0.4 新增** · [在页边写手绘批注、圈出符号或用荧光笔标重点](#原图标注)。也可以[截取整个网页或滚动面板](#长截图与分段)，再把长图拆成适合发帖的几张图。
 
 ## 安装
 
@@ -64,6 +64,31 @@ npx --yes github:armilkchen/screenshot-design-skill
 > 把这些截图做成分步教程，按顺序给操作位置加编号。
 
 我做项目时，经常为了讲清一个按钮的位置，专门打开修图工具裁图、画箭头。等界面一改，又得照着旧图重做一遍。我做这个 Skill，就是想把这些事留在同一个对话里。下次换张截图，核对按钮位置，就能沿用原来的排版。
+
+## 原图标注
+
+> 用红笔框出图 2 里的 Mask，圈出 Scale。在左边用蓝色手写字解释这两步，保留英文原文。
+
+![《Attention Is All You Need》图 2 中的手写批注、红框和圈选](examples/notes/handwritten.png)
+
+日常翻译可以用**极简**标签，论文精读可以用**手写**批注圈出公式，分享文章时可以用**荧光笔**标重点。每条注释都能单独换字体、墨色和底色。手写风内置[马善政字体](fonts/OFL.txt)。
+
+![同一篇论文和文档的极简、手写、荧光笔三种标注效果](examples/notes/styles.png)
+
+同一张图也能混用颜色和笔画。比如在 free to use 下画红色波浪线，再用蓝笔写上「审核接口免费使用」。
+
+<details>
+<summary>展开查看两条译文如何避开原文</summary>
+
+> 保留英文原文。在简介旁标上「支持文本和图片审核」，在 free to use 旁标上「审核接口免费使用」。
+
+![OpenAI Moderation 文档中的两处中文标注](examples/notes/moderation.png)
+
+第一条自动放在简介右边的留白里。第二条手动放在 free to use 下方。
+
+</details>
+
+译文由你或 Agent 提供。默认导出完整截图，这里只展示[标注区域](examples/ASSETS.md)。定位、换行和避让规则见 [`focus.notes` 配置示例](references/focus.md#原图标注)。
 
 ## 长截图与分段
 
@@ -129,18 +154,6 @@ node scripts/segment.mjs examples/long/guide.capture.json work/guide-parts 1100
 首屏的[手机原图](examples/inputs/mobile-plan.jpg)裁出操作区后，编号对应右侧说明，不遮住控件文字。[中文配置](examples/configs/13-sidebar.json) · [英文版](examples/outputs/34-guide.png)
 
 [![输入、选择分格数和发送](examples/outputs/13-sidebar.png)](examples/configs/13-sidebar.json)
-
-### 原图标注
-
-> 保留英文原文。在简介旁标上「支持文本和图片审核」，在 free to use 旁标上「审核接口免费使用」。
-
-![OpenAI Moderation 文档中的两处中文标注](examples/notes/moderation.png)
-
-第一条自动放在简介右边的留白里。第二条手动放在 free to use 下方。给论文图表做笔记时，还可以把解释分成两行，用短引线指回对应符号。
-
-![《Attention Is All You Need》图 2 中分别指向 Mask 和 Scale 的两条多行注释](examples/notes/paper.png)
-
-译文由你或 Agent 提供。默认导出完整截图，这里只展示[标注区域](examples/ASSETS.md)。定位、换行和避让规则见 [`focus.notes` 配置示例](references/focus.md#原图标注)。
 
 ## 高清截图
 
